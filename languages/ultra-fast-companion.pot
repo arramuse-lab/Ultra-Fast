@@ -1,0 +1,140 @@
+# Copyright (C) 2026 Arramuse Lab
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultra Fast Companion 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/arramuse-lab/Ultra-Fast/issues\n"
+"POT-Creation-Date: 2026-12-05 06:37+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: ultra-fast-companion\n"
+
+#: ultra-fast-companion.php:49
+msgid "Settings"
+msgstr ""
+
+#. translators: 1: archive term title, 2: site name
+#: includes/seo.php:95
+msgid "Browse articles filed under %1$s on %2$s."
+msgstr ""
+
+#: includes/seo.php:182
+msgid "Home"
+msgstr ""
+
+#: includes/settings.php:109 includes/settings.php:110
+msgid "Ultra Fast Companion"
+msgstr ""
+
+#: includes/settings.php:130
+msgid "Ultra Fast Companion Settings"
+msgstr ""
+
+#: includes/settings.php:132
+msgid "Manage Technical SEO, connected Schema.org @graph JSON-LD, dynamic /llms.txt, and opt-in front-end trimming."
+msgstr ""
+
+#: includes/settings.php:138
+msgid "Auto-Yield Active:"
+msgstr ""
+
+#: includes/settings.php:139
+msgid "A dedicated SEO plugin was detected. Ultra Fast Companion has automatically yielded all SEO meta tags, canonicals, and Schema.org JSON-LD to prevent duplicates."
+msgstr ""
+
+#: includes/settings.php:147
+msgid "Technical SEO & Agentic Browsing"
+msgstr ""
+
+#: includes/settings.php:150
+msgid "Technical SEO & Schema.org @graph"
+msgstr ""
+
+#: includes/settings.php:154
+msgid "Enable meta descriptions, non-singular canonicals, robots rules, Open Graph, Twitter Cards, and connected Schema.org @graph JSON-LD (auto-yields to Yoast, Rank Math, AIOSEO, SEOPress, and TSF)."
+msgstr ""
+
+#: includes/settings.php:159
+msgid "Dynamic /llms.txt Endpoint"
+msgstr ""
+
+#: includes/settings.php:163
+msgid "Serve a dynamic Markdown /llms.txt index for AI assistants and crawlers (automatically yields if a physical llms.txt file exists on disk)."
+msgstr ""
+
+#: includes/settings.php:169
+msgid "Opt-In Performance Trimming"
+msgstr ""
+
+#: includes/settings.php:172
+msgid "Emoji & Legacy Head Cleanup"
+msgstr ""
+
+#: includes/settings.php:176
+msgid "Remove WordPress emoji detection scripts/styles, generator tag, RSD link, WLW manifest, and shortlink headers."
+msgstr ""
+
+#: includes/settings.php:181
+msgid "Non-Singular Core Block CSS Trim"
+msgstr ""
+
+#: includes/settings.php:185
+msgid "Dequeue unused core block stylesheets on archive, home, and search views while keeping them intact on singular posts and pages."
+msgstr ""
+
+#: includes/settings.php:191
+msgid "WooCommerce MerchantReturnPolicy Schema"
+msgstr ""
+
+#: includes/settings.php:194
+msgid "Enable Return Policy Enrichment"
+msgstr ""
+
+#: includes/settings.php:198
+msgid "Append hasMerchantReturnPolicy to WooCommerce Product & Offer structured data."
+msgstr ""
+
+#: includes/settings.php:203
+msgid "Applicable Country (ISO-2)"
+msgstr ""
+
+#: includes/settings.php:207
+msgid "Return Window (Days)"
+msgstr ""
+
+#: includes/settings.php:211
+msgid "Return Method"
+msgstr ""
+
+#: includes/settings.php:214
+msgid "Return by Mail"
+msgstr ""
+
+#: includes/settings.php:215
+msgid "Return in Store"
+msgstr ""
+
+#: includes/settings.php:216
+msgid "Return at Kiosk"
+msgstr ""
+
+#: includes/settings.php:221
+msgid "Return Fees"
+msgstr ""
+
+#: includes/settings.php:224
+msgid "Free Return"
+msgstr ""
+
+#: includes/settings.php:225
+msgid "Return Shipping Fees"
+msgstr ""
+
+#: includes/settings.php:226
+msgid "Customer Responsibility"
+msgstr ""
+
+#: includes/settings.php:232
+msgid "Save Companion Settings"
+msgstr ""
