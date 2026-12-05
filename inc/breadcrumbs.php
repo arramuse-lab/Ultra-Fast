@@ -3,9 +3,9 @@
  * Presentational breadcrumb trail builder.
  *
  * Strictly presentational markup helper; structured BreadcrumbList JSON-LD
- * belongs in an SEO plugin or the optional xBack Companion plugin.
+ * belongs in an SEO plugin or the optional Ultra Fast Companion plugin.
  *
- * @package xBack
+ * @package Ultra Fast
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,14 +17,14 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return array<int, array<string, mixed>>
  */
-function xback_get_breadcrumb_items() {
+function ultra_fast_get_breadcrumb_items() {
 	if ( is_front_page() || is_404() ) {
 		return array();
 	}
 
 	$items = array(
 		array(
-			'label'   => __( 'Home', 'xback' ),
+			'label'   => __( 'Home', 'ultra-fast' ),
 			'url'     => home_url( '/' ),
 			'current' => false,
 		),
@@ -33,7 +33,7 @@ function xback_get_breadcrumb_items() {
 	if ( is_home() ) {
 		$blog_page_id = (int) get_option( 'page_for_posts' );
 		$items[]      = array(
-			'label'   => $blog_page_id ? xback_get_post_title( $blog_page_id ) : __( 'Articles', 'xback' ),
+			'label'   => $blog_page_id ? ultra_fast_get_post_title( $blog_page_id ) : __( 'Articles', 'ultra-fast' ),
 			'url'     => '',
 			'current' => true,
 		);
@@ -62,7 +62,7 @@ function xback_get_breadcrumb_items() {
 			);
 		}
 		$items[] = array(
-			'label'   => xback_get_post_title(),
+			'label'   => ultra_fast_get_post_title(),
 			'url'     => '',
 			'current' => true,
 		);
@@ -74,13 +74,13 @@ function xback_get_breadcrumb_items() {
 		$ancestors = array_reverse( get_post_ancestors( $post_id ) );
 		foreach ( $ancestors as $ancestor_id ) {
 			$items[] = array(
-				'label'   => xback_get_post_title( $ancestor_id ),
+				'label'   => ultra_fast_get_post_title( $ancestor_id ),
 				'url'     => get_permalink( $ancestor_id ),
 				'current' => false,
 			);
 		}
 		$items[] = array(
-			'label'   => xback_get_post_title( $post_id ),
+			'label'   => ultra_fast_get_post_title( $post_id ),
 			'url'     => '',
 			'current' => true,
 		);
@@ -98,7 +98,7 @@ function xback_get_breadcrumb_items() {
 			);
 		}
 		$items[] = array(
-			'label'   => xback_get_post_title(),
+			'label'   => ultra_fast_get_post_title(),
 			'url'     => '',
 			'current' => true,
 		);
@@ -149,7 +149,7 @@ function xback_get_breadcrumb_items() {
 	if ( is_search() ) {
 		$items[] = array(
 			/* translators: %s: search query string */
-			'label'   => sprintf( __( 'Search: %s', 'xback' ), get_search_query() ),
+			'label'   => sprintf( __( 'Search: %s', 'ultra-fast' ), get_search_query() ),
 			'url'     => '',
 			'current' => true,
 		);

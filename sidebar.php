@@ -2,29 +2,29 @@
 /**
  * Primary sidebar template.
  *
- * Respects Appearance -> xBack Settings sidebar position ('right', 'left', 'none').
+ * Respects Appearance -> Ultra Fast Settings sidebar position ('right', 'left', 'none').
  *
- * @package xBack
+ * @package Ultra Fast
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$xback_opts = xback_get_options();
-if ( 'none' === $xback_opts['sidebar_position'] ) {
+$ultra_fast_opts = ultra_fast_get_options();
+if ( 'none' === $ultra_fast_opts['sidebar_position'] ) {
 	return;
 }
 ?>
-<aside id="xb-sidebar" class="xb-sidebar" role="complementary" aria-label="<?php esc_attr_e( 'Sidebar', 'xback' ); ?>">
+<aside id="uf-sidebar" class="uf-sidebar" role="complementary" aria-label="<?php esc_attr_e( 'Sidebar', 'ultra-fast' ); ?>">
 	<?php if ( is_active_sidebar( 'sidebar-1' ) ) : ?>
 		<?php dynamic_sidebar( 'sidebar-1' ); ?>
 	<?php else : ?>
-		<section class="xb-widget xb-surface">
-			<h2 class="xb-widget-title"><?php esc_html_e( 'Search', 'xback' ); ?></h2>
+		<section class="uf-widget uf-surface">
+			<h2 class="uf-widget-title"><?php esc_html_e( 'Search', 'ultra-fast' ); ?></h2>
 			<?php get_search_form(); ?>
 		</section>
 
 		<?php
-		$xback_recent = new WP_Query(
+		$ultra_fast_recent = new WP_Query(
 			array(
 				'post_type'           => 'post',
 				'posts_per_page'      => 4,
@@ -32,21 +32,21 @@ if ( 'none' === $xback_opts['sidebar_position'] ) {
 				'no_found_rows'       => true,
 			)
 		);
-		if ( $xback_recent->have_posts() ) :
+		if ( $ultra_fast_recent->have_posts() ) :
 			?>
-			<section class="xb-widget xb-surface">
-				<h2 class="xb-widget-title"><?php esc_html_e( 'Recent Articles', 'xback' ); ?></h2>
-				<ul class="xb-mini-list">
+			<section class="uf-widget uf-surface">
+				<h2 class="uf-widget-title"><?php esc_html_e( 'Recent Articles', 'ultra-fast' ); ?></h2>
+				<ul class="uf-mini-list">
 					<?php
-					while ( $xback_recent->have_posts() ) :
-						$xback_recent->the_post();
+					while ( $ultra_fast_recent->have_posts() ) :
+						$ultra_fast_recent->the_post();
 						?>
-						<li class="xb-mini-item">
+						<li class="uf-mini-item">
 							<?php if ( has_post_thumbnail() ) : ?>
-								<a class="xb-mini-thumb" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+								<a class="uf-mini-thumb" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
 									<?php
 									the_post_thumbnail(
-										'xback-thumb',
+										'ultra-fast-thumb',
 										array(
 											'loading'  => 'lazy',
 											'decoding' => 'async',
@@ -55,9 +55,9 @@ if ( 'none' === $xback_opts['sidebar_position'] ) {
 									?>
 								</a>
 							<?php endif; ?>
-							<div class="xb-mini-body">
-								<a class="xb-mini-title" href="<?php the_permalink(); ?>"><?php echo esc_html( xback_get_post_title() ); ?></a>
-								<time class="xb-mini-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( '' ) ); ?></time>
+							<div class="uf-mini-body">
+								<a class="uf-mini-title" href="<?php the_permalink(); ?>"><?php echo esc_html( ultra_fast_get_post_title() ); ?></a>
+								<time class="uf-mini-date" datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date( '' ) ); ?></time>
 							</div>
 						</li>
 					<?php endwhile; ?>
@@ -69,7 +69,7 @@ if ( 'none' === $xback_opts['sidebar_position'] ) {
 		?>
 
 		<?php
-		$xback_cats = get_categories(
+		$ultra_fast_cats = get_categories(
 			array(
 				'orderby'    => 'count',
 				'order'      => 'DESC',
@@ -77,16 +77,16 @@ if ( 'none' === $xback_opts['sidebar_position'] ) {
 				'hide_empty' => true,
 			)
 		);
-		if ( ! empty( $xback_cats ) ) :
+		if ( ! empty( $ultra_fast_cats ) ) :
 			?>
-			<section class="xb-widget xb-surface">
-				<h2 class="xb-widget-title"><?php esc_html_e( 'Topics', 'xback' ); ?></h2>
-				<ul class="xb-topic-list">
-					<?php foreach ( $xback_cats as $xback_cat ) : ?>
+			<section class="uf-widget uf-surface">
+				<h2 class="uf-widget-title"><?php esc_html_e( 'Topics', 'ultra-fast' ); ?></h2>
+				<ul class="uf-topic-list">
+					<?php foreach ( $ultra_fast_cats as $ultra_fast_cat ) : ?>
 						<li>
-							<a class="xb-topic-chip" href="<?php echo esc_url( get_category_link( $xback_cat->term_id ) ); ?>">
-								<span><?php echo esc_html( $xback_cat->name ); ?></span>
-								<span class="xb-topic-count"><?php echo esc_html( (string) $xback_cat->count ); ?></span>
+							<a class="uf-topic-chip" href="<?php echo esc_url( get_category_link( $ultra_fast_cat->term_id ) ); ?>">
+								<span><?php echo esc_html( $ultra_fast_cat->name ); ?></span>
+								<span class="uf-topic-count"><?php echo esc_html( (string) $ultra_fast_cat->count ); ?></span>
 							</a>
 						</li>
 					<?php endforeach; ?>

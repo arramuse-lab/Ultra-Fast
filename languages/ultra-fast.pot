@@ -2,13 +2,13 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: xBack 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/arramuse-lab/xBack/issues\n"
-"POT-Creation-Date: 2026-12-05 06:15+0000\n"
+"Project-Id-Version: Ultra Fast 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/arramuse-lab/Ultra-Fast/issues\n"
+"POT-Creation-Date: 2026-12-05 06:37+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Domain: xback\n"
+"X-Domain: ultra-fast\n"
 
 #: 404.php:16
 msgid "Page Not Found"
@@ -22,11 +22,11 @@ msgstr ""
 msgid "Return to Homepage"
 msgstr ""
 
-#: archive.php:44 index.php:66 search.php:55
+#: archive.php:44 index.php:68 search.php:55
 msgid "Previous"
 msgstr ""
 
-#: archive.php:45 index.php:67 search.php:56
+#: archive.php:45 index.php:69 search.php:56
 msgid "Next"
 msgstr ""
 
@@ -96,11 +96,11 @@ msgstr ""
 msgid "Page %d"
 msgstr ""
 
-#: index.php:73
+#: index.php:75
 msgid "Nothing published yet"
 msgstr ""
 
-#: index.php:74
+#: index.php:76
 msgid "New articles will appear here once published. Try searching the archive below."
 msgstr ""
 
@@ -192,19 +192,19 @@ msgid "Next Article"
 msgstr ""
 
 #: inc/admin-notice.php:141
-msgid "Welcome to xBack."
+msgid "Welcome to Ultra Fast."
 msgstr ""
 
 #: inc/admin-notice.php:142
-msgid "Customize presets, glass surfaces, and sidebar layout in Appearance -> xBack Settings. Because xBack stays strictly presentational, pair it with your preferred WordPress.org SEO plugin whenever you need structured metadata."
+msgid "Customize presets, glass surfaces, and sidebar layout in Appearance -> Ultra Fast Settings. Because Ultra Fast stays strictly presentational, pair it with your preferred WordPress.org SEO plugin whenever you need structured metadata."
 msgstr ""
 
 #: inc/admin-notice.php:145
-msgid "Open xBack Settings"
+msgid "Open Ultra Fast Settings"
 msgstr ""
 
-#: inc/admin-notice.php:153 inc/settings.php:581
-msgid "Activate xBack Companion"
+#: inc/admin-notice.php:153 inc/settings.php:587
+msgid "Activate Ultra Fast Companion"
 msgstr ""
 
 #: inc/admin-notice.php:155
@@ -216,19 +216,19 @@ msgid "Dismiss"
 msgstr ""
 
 #: inc/block-styles-patterns.php:25
-msgid "xBack Liquid Glass"
+msgid "Ultra Fast Liquid Glass"
 msgstr ""
 
 #: inc/block-styles-patterns.php:33
-msgid "xBack Editorial Quote"
+msgid "Ultra Fast Editorial Quote"
 msgstr ""
 
 #: inc/block-styles-patterns.php:41
-msgid "xBack Subtle Outline"
+msgid "Ultra Fast Subtle Outline"
 msgstr ""
 
 #: inc/block-styles-patterns.php:55
-msgid "xBack Editorial"
+msgid "Ultra Fast Editorial"
 msgstr ""
 
 #: inc/block-styles-patterns.php:66
@@ -236,7 +236,7 @@ msgid "Key Editorial Takeaway"
 msgstr ""
 
 #: inc/block-styles-patterns.php:67
-msgid "Highlight concise insights, architectural notes, or reader action steps inside a translucent surface that adapts automatically to every xBack preset."
+msgid "Highlight concise insights, architectural notes, or reader action steps inside a translucent surface that adapts automatically to every Ultra Fast preset."
 msgstr ""
 
 #: inc/block-styles-patterns.php:73
@@ -244,7 +244,7 @@ msgid "Editorial Glass Callout"
 msgstr ""
 
 #: inc/block-styles-patterns.php:74
-msgid "A focused summary panel styled with the active xBack surface tokens."
+msgid "A focused summary panel styled with the active Ultra Fast surface tokens."
 msgstr ""
 
 #: inc/block-styles-patterns.php:83
@@ -260,7 +260,7 @@ msgid "Good editorial systems step aside so the writing and photography carry th
 msgstr ""
 
 #: inc/block-styles-patterns.php:87
-msgid "xBack Design Notes"
+msgid "Ultra Fast Design Notes"
 msgstr ""
 
 #: inc/block-styles-patterns.php:94
@@ -285,11 +285,11 @@ msgid "Search: %s"
 msgstr ""
 
 #: inc/settings.php:20
-msgid "Liquid Glass"
+msgid "White Liquid Glass"
 msgstr ""
 
 #: inc/settings.php:21
-msgid "Frosted translucent glass surfaces, borderless 6px architecture, and soft radial lighting."
+msgid "Pure luminous white canvas with frosted translucent glass cards, 8px radius, and subtle crystal refraction."
 msgstr ""
 
 #: inc/settings.php:37
@@ -316,218 +316,222 @@ msgstr ""
 msgid "Smoked dark obsidian glass with high-contrast slate typography and coastal sky highlights."
 msgstr ""
 
-#: inc/settings.php:272 inc/settings.php:273
-msgid "xBack Settings"
+#: inc/settings.php:274 inc/settings.php:275
+msgid "Ultra Fast Settings"
 msgstr ""
 
-#: inc/settings.php:314
+#: inc/settings.php:316
 msgid "Select Default Author Avatar"
 msgstr ""
 
-#: inc/settings.php:315
+#: inc/settings.php:317
 msgid "Use This Image"
 msgstr ""
 
-#: inc/settings.php:339
-msgid "xBack Theme Settings"
+#: inc/settings.php:341
+msgid "Ultra Fast Theme Settings"
 msgstr ""
 
-#: inc/settings.php:341
+#: inc/settings.php:343
 msgid "Configure design presets, sidebar layout, glass surface tokens, and accessible color variables."
 msgstr ""
 
 #. translators: %s: theme version number
-#: inc/settings.php:347
+#: inc/settings.php:349
 msgid "Version %s"
 msgstr ""
 
-#: inc/settings.php:358
+#: inc/settings.php:360
 msgid "1-Click Design Presets"
 msgstr ""
 
-#: inc/settings.php:359
+#: inc/settings.php:361
 msgid "Choosing a preset updates surface opacity, blur, radius, border mode, and all 7 WCAG AA color tokens automatically."
 msgstr ""
 
-#: inc/settings.php:386
+#: inc/settings.php:388
 msgid "Layout & Surface Geometry"
 msgstr ""
 
-#: inc/settings.php:390
+#: inc/settings.php:392
 msgid "Sidebar Position"
 msgstr ""
 
-#: inc/settings.php:394
+#: inc/settings.php:396
 msgid "Right Sidebar (Default)"
 msgstr ""
 
-#: inc/settings.php:395
+#: inc/settings.php:397
 msgid "Left Sidebar"
 msgstr ""
 
-#: inc/settings.php:396
+#: inc/settings.php:398
 msgid "No Sidebar (Centered Single Column)"
 msgstr ""
 
-#: inc/settings.php:401
+#: inc/settings.php:403
 msgid "Card Border Mode"
 msgstr ""
 
-#: inc/settings.php:405
+#: inc/settings.php:407
 msgid "Enable Non-Border surface mode (keeps form fields crisply defined)"
 msgstr ""
 
-#: inc/settings.php:410
+#: inc/settings.php:412
 msgid "Ambient Lighting"
 msgstr ""
 
-#: inc/settings.php:414
+#: inc/settings.php:416
 msgid "Enable smooth radial ambient wash behind translucent surfaces"
 msgstr ""
 
-#: inc/settings.php:420
+#: inc/settings.php:422
 msgid "Corner Radius"
 msgstr ""
 
-#: inc/settings.php:431
+#: inc/settings.php:433
 msgid "Surface Opacity"
 msgstr ""
 
-#: inc/settings.php:442
+#: inc/settings.php:444
 msgid "Backdrop Blur"
 msgstr ""
 
-#: inc/settings.php:455
+#: inc/settings.php:457
 msgid "Color Tokens (WCAG AA)"
 msgstr ""
 
-#: inc/settings.php:459
+#: inc/settings.php:461
 msgid "Canvas Background"
 msgstr ""
 
-#: inc/settings.php:460
+#: inc/settings.php:462
 msgid "Surface / Glass Tint"
 msgstr ""
 
-#: inc/settings.php:461
+#: inc/settings.php:463
 msgid "Accent Color"
 msgstr ""
 
-#: inc/settings.php:462
+#: inc/settings.php:464
 msgid "Accent Hover"
 msgstr ""
 
-#: inc/settings.php:463
+#: inc/settings.php:465
 msgid "Heading Ink"
 msgstr ""
 
-#: inc/settings.php:464
+#: inc/settings.php:466
 msgid "Body Text Ink"
 msgstr ""
 
-#: inc/settings.php:465
+#: inc/settings.php:467
 msgid "Muted Metadata Ink"
 msgstr ""
 
-#: inc/settings.php:490
+#: inc/settings.php:492
 msgid "Editorial Elements & Navigation"
 msgstr ""
 
-#: inc/settings.php:493
+#: inc/settings.php:495
 msgid "Template Toggles"
 msgstr ""
 
-#: inc/settings.php:497
+#: inc/settings.php:499
+msgid "Display animated Featured Articles slideshow on the homepage"
+msgstr ""
+
+#: inc/settings.php:503
 msgid "Display semantic breadcrumb navigation on interior views"
 msgstr ""
 
-#: inc/settings.php:501
+#: inc/settings.php:507
 msgid "Display author biography card below single articles"
 msgstr ""
 
-#: inc/settings.php:505
+#: inc/settings.php:511
 msgid "Display \"More Stories\" showcase band above the footer on single posts"
 msgstr ""
 
-#: inc/settings.php:511
+#: inc/settings.php:517
 msgid "Header Action Button"
 msgstr ""
 
-#: inc/settings.php:515
+#: inc/settings.php:521
 msgid "Optional button label (e.g., Subscribe)"
 msgstr ""
 
-#: inc/settings.php:516
+#: inc/settings.php:522
 msgid "URL or #anchor"
 msgstr ""
 
-#: inc/settings.php:516
+#: inc/settings.php:522
 msgid "Header Action Button URL"
 msgstr ""
 
-#: inc/settings.php:522
+#: inc/settings.php:528
 msgid "Footer Tagline"
 msgstr ""
 
-#: inc/settings.php:525
+#: inc/settings.php:531
 msgid "Optional short publication note shown in the footer."
 msgstr ""
 
-#: inc/settings.php:529
+#: inc/settings.php:535
 msgid "Fallback Author Avatar"
 msgstr ""
 
-#: inc/settings.php:540
+#: inc/settings.php:546
 msgid "Choose Image"
 msgstr ""
 
-#: inc/settings.php:541
+#: inc/settings.php:547
 msgid "Reset Default"
 msgstr ""
 
-#: inc/settings.php:543
+#: inc/settings.php:549
 msgid "Social icons are managed natively under Appearance -> Menus -> Social Links Menu."
 msgstr ""
 
-#: inc/settings.php:551
+#: inc/settings.php:557
 msgid "SEO & Structured Data Integration"
 msgstr ""
 
-#: inc/settings.php:553
-msgid "xBack Companion Active"
+#: inc/settings.php:559
+msgid "Ultra Fast Companion Active"
 msgstr ""
 
-#: inc/settings.php:555
-msgid "Technical SEO, Schema.org @graph JSON-LD, and /llms.txt are managed via Settings -> xBack Companion."
+#: inc/settings.php:561
+msgid "Technical SEO, Schema.org @graph JSON-LD, and /llms.txt are managed via Settings -> Ultra Fast Companion."
 msgstr ""
 
-#: inc/settings.php:558
+#: inc/settings.php:564
 msgid "Open Companion Settings"
 msgstr ""
 
 #. translators: %s: detected SEO plugin name
-#: inc/settings.php:564
+#: inc/settings.php:570
 msgid "SEO Plugin Active: %s"
 msgstr ""
 
-#: inc/settings.php:567
-msgid "xBack stays strictly presentational so your SEO plugin manages metadata and structured data cleanly without conflicts."
+#: inc/settings.php:573
+msgid "Ultra Fast stays strictly presentational so your SEO plugin manages metadata and structured data cleanly without conflicts."
 msgstr ""
 
-#: inc/settings.php:569
+#: inc/settings.php:575
 msgid "Theme-Only Presentational Mode"
 msgstr ""
 
-#: inc/settings.php:571
-msgid "Following WordPress.org best practices, xBack keeps SEO metadata out of the theme. Activate the optional xBack Companion plugin or browse compatible SEO plugins from the WordPress.org directory."
-msgstr ""
-
-#: inc/settings.php:583
-msgid "Browse SEO Plugins on WordPress.org"
+#: inc/settings.php:577
+msgid "Following WordPress.org best practices, Ultra Fast keeps SEO metadata out of the theme. Activate the optional Ultra Fast Companion plugin or browse compatible SEO plugins from the WordPress.org directory."
 msgstr ""
 
 #: inc/settings.php:589
-msgid "Save xBack Settings"
+msgid "Browse SEO Plugins on WordPress.org"
+msgstr ""
+
+#: inc/settings.php:595
+msgid "Save Ultra Fast Settings"
 msgstr ""
 
 #: inc/setup.php:85
@@ -539,7 +543,7 @@ msgid "Primary Sidebar"
 msgstr ""
 
 #: inc/setup.php:100
-msgid "Widgets displayed in the left or right sidebar depending on xBack Settings."
+msgid "Widgets displayed in the left or right sidebar depending on Ultra Fast Settings."
 msgstr ""
 
 #: inc/setup.php:176
@@ -561,16 +565,62 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr ""
 
+#: template-parts/featured-slideshow.php:79
+msgid "carousel"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:80
+msgid "Featured Articles"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:107
+msgid "slide"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides
+#: template-parts/featured-slideshow.php:108
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:119 template-parts/post-card.php:44
+msgid "Featured"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:146
+msgid "Read story"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:160
+msgid "Choose a featured slide"
+msgstr ""
+
+#. translators: %d: slide number
+#: template-parts/featured-slideshow.php:166
+msgid "Show slide %d"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:178
+msgid "Pause featured slideshow"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:180
+msgid "Pause"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:186
+msgid "Previous featured article"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:194
+msgid "Next featured article"
+msgstr ""
+
 #: template-parts/more-stories.php:33
 msgid "More Stories"
 msgstr ""
 
 #: template-parts/more-stories.php:35
 msgid "View all articles"
-msgstr ""
-
-#: template-parts/post-card.php:44
-msgid "Featured"
 msgstr ""
 
 #: template-parts/post-card.php:74

@@ -2,26 +2,26 @@
 /**
  * Archive template (categories, tags, taxonomies, date, and author archives).
  *
- * @package xBack
+ * @package Ultra Fast
  */
 
 defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$xback_idx = 0;
+$ultra_fast_idx = 0;
 ?>
-<div class="xb-container xb-layout">
-	<main id="xb-main" class="xb-main" role="main" tabindex="-1">
+<div class="uf-container uf-layout">
+	<main id="uf-main" class="uf-main" role="main" tabindex="-1">
 		<?php get_template_part( 'template-parts/breadcrumbs' ); ?>
 
-		<header class="xb-archive-header xb-surface">
-			<?php the_archive_title( '<h1 class="xb-archive-title">', '</h1>' ); ?>
-			<?php the_archive_description( '<div class="xb-archive-desc">', '</div>' ); ?>
+		<header class="uf-archive-header uf-surface">
+			<?php the_archive_title( '<h1 class="uf-archive-title">', '</h1>' ); ?>
+			<?php the_archive_description( '<div class="uf-archive-desc">', '</div>' ); ?>
 		</header>
 
 		<?php if ( have_posts() ) : ?>
-			<div class="xb-post-stream">
+			<div class="uf-post-stream">
 				<?php
 				while ( have_posts() ) :
 					the_post();
@@ -29,10 +29,10 @@ $xback_idx = 0;
 						'template-parts/post-card',
 						null,
 						array(
-							'is_lcp' => ( 0 === $xback_idx ),
+							'is_lcp' => ( 0 === $ultra_fast_idx ),
 						)
 					);
-					++$xback_idx;
+					++$ultra_fast_idx;
 				endwhile;
 				?>
 			</div>
@@ -41,15 +41,15 @@ $xback_idx = 0;
 			the_posts_pagination(
 				array(
 					'mid_size'  => 2,
-					'prev_text' => esc_html__( 'Previous', 'xback' ),
-					'next_text' => esc_html__( 'Next', 'xback' ),
+					'prev_text' => esc_html__( 'Previous', 'ultra-fast' ),
+					'next_text' => esc_html__( 'Next', 'ultra-fast' ),
 				)
 			);
 			?>
 		<?php else : ?>
-			<section class="xb-empty-state xb-surface">
-				<h2 class="xb-empty-title"><?php esc_html_e( 'No articles in this archive', 'xback' ); ?></h2>
-				<p><?php esc_html_e( 'Try another topic or search for a keyword below.', 'xback' ); ?></p>
+			<section class="uf-empty-state uf-surface">
+				<h2 class="uf-empty-title"><?php esc_html_e( 'No articles in this archive', 'ultra-fast' ); ?></h2>
+				<p><?php esc_html_e( 'Try another topic or search for a keyword below.', 'ultra-fast' ); ?></p>
 				<?php get_search_form(); ?>
 			</section>
 		<?php endif; ?>

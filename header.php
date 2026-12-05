@@ -2,15 +2,15 @@
 /**
  * Theme header template.
  *
- * @package xBack
+ * @package Ultra Fast
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$xback_opts       = xback_get_options();
-$xback_svg        = xback_allowed_svg_tags();
-$xback_is_home_h1 = ( is_front_page() && is_home() && ! is_paged() );
-$xback_desc       = get_bloginfo( 'description', 'display' );
+$ultra_fast_opts       = ultra_fast_get_options();
+$ultra_fast_svg        = ultra_fast_allowed_svg_tags();
+$ultra_fast_is_home_h1 = ( is_front_page() && is_home() && ! is_paged() );
+$ultra_fast_desc       = get_bloginfo( 'description', 'display' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -22,96 +22,96 @@ $xback_desc       = get_bloginfo( 'description', 'display' );
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="xb-skip-link screen-reader-text" href="#xb-main"><?php esc_html_e( 'Skip to content', 'xback' ); ?></a>
+<a class="uf-skip-link screen-reader-text" href="#uf-main"><?php esc_html_e( 'Skip to content', 'ultra-fast' ); ?></a>
 
-<?php if ( ! empty( $xback_opts['ambient_glow'] ) ) : ?>
-	<div class="xb-ambient-layer" aria-hidden="true"></div>
+<?php if ( ! empty( $ultra_fast_opts['ambient_glow'] ) ) : ?>
+	<div class="uf-ambient-layer" aria-hidden="true"></div>
 <?php endif; ?>
 
-<header class="xb-header" role="banner">
-	<div class="xb-container xb-header-inner">
-		<div class="xb-brand">
+<header class="uf-header" role="banner">
+	<div class="uf-container uf-header-inner">
+		<div class="uf-brand">
 			<?php if ( has_custom_logo() ) : ?>
-				<div class="xb-logo-wrap"><?php the_custom_logo(); ?></div>
+				<div class="uf-logo-wrap"><?php the_custom_logo(); ?></div>
 			<?php endif; ?>
 
-			<div class="xb-brand-text">
-				<?php if ( $xback_is_home_h1 ) : ?>
-					<h1 class="xb-site-title">
+			<div class="uf-brand-text">
+				<?php if ( $ultra_fast_is_home_h1 ) : ?>
+					<h1 class="uf-site-title">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
 					</h1>
 				<?php else : ?>
-					<p class="xb-site-title">
+					<p class="uf-site-title">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
 					</p>
 				<?php endif; ?>
 
-				<?php if ( $xback_desc || is_customize_preview() ) : ?>
-					<p class="xb-site-tagline"><?php echo esc_html( $xback_desc ); ?></p>
+				<?php if ( $ultra_fast_desc || is_customize_preview() ) : ?>
+					<p class="uf-site-tagline"><?php echo esc_html( $ultra_fast_desc ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>
 
-		<nav id="xb-primary-nav" class="xb-primary-nav" aria-label="<?php esc_attr_e( 'Primary Navigation', 'xback' ); ?>">
+		<nav id="uf-primary-nav" class="uf-primary-nav" aria-label="<?php esc_attr_e( 'Primary Navigation', 'ultra-fast' ); ?>">
 			<?php
 			wp_nav_menu(
 				array(
 					'theme_location' => 'primary',
-					'menu_class'     => 'xb-nav-list',
+					'menu_class'     => 'uf-nav-list',
 					'container'      => false,
 					'depth'          => 3,
-					'fallback_cb'    => 'xback_fallback_nav',
+					'fallback_cb'    => 'ultra_fast_fallback_nav',
 				)
 			);
 			?>
 		</nav>
 
-		<div class="xb-header-actions">
-			<?php if ( ! empty( $xback_opts['cta_label'] ) && ! empty( $xback_opts['cta_url'] ) ) : ?>
-				<a class="xb-btn xb-btn-primary xb-header-cta" href="<?php echo esc_url( $xback_opts['cta_url'] ); ?>">
-					<?php echo esc_html( $xback_opts['cta_label'] ); ?>
+		<div class="uf-header-actions">
+			<?php if ( ! empty( $ultra_fast_opts['cta_label'] ) && ! empty( $ultra_fast_opts['cta_url'] ) ) : ?>
+				<a class="uf-btn uf-btn-primary uf-header-cta" href="<?php echo esc_url( $ultra_fast_opts['cta_url'] ); ?>">
+					<?php echo esc_html( $ultra_fast_opts['cta_label'] ); ?>
 				</a>
 			<?php endif; ?>
 
 			<button
 				type="button"
-				id="xb-search-toggle"
-				class="xb-icon-btn"
-				aria-label="<?php esc_attr_e( 'Toggle search', 'xback' ); ?>"
+				id="uf-search-toggle"
+				class="uf-icon-btn"
+				aria-label="<?php esc_attr_e( 'Toggle search', 'ultra-fast' ); ?>"
 				aria-expanded="false"
-				aria-controls="xb-search-popover"
+				aria-controls="uf-search-popover"
 			>
-				<?php echo wp_kses( xback_icon_svg( 'search' ), $xback_svg ); ?>
+				<?php echo wp_kses( ultra_fast_icon_svg( 'search' ), $ultra_fast_svg ); ?>
 			</button>
 
 			<button
 				type="button"
-				id="xb-menu-toggle"
-				class="xb-icon-btn xb-menu-toggle"
-				aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'xback' ); ?>"
+				id="uf-menu-toggle"
+				class="uf-icon-btn uf-menu-toggle"
+				aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'ultra-fast' ); ?>"
 				aria-expanded="false"
-				aria-controls="xb-primary-nav"
+				aria-controls="uf-primary-nav"
 			>
-				<?php echo wp_kses( xback_icon_svg( 'menu' ), $xback_svg ); ?>
+				<?php echo wp_kses( ultra_fast_icon_svg( 'menu' ), $ultra_fast_svg ); ?>
 			</button>
 		</div>
 	</div>
 
-	<div id="xb-search-popover" class="xb-search-popover" hidden>
-		<div class="xb-container xb-search-popover-inner">
+	<div id="uf-search-popover" class="uf-search-popover" hidden>
+		<div class="uf-container uf-search-popover-inner">
 			<?php get_search_form(); ?>
 		</div>
 	</div>
 </header>
 
 <?php if ( has_header_image() ) : ?>
-	<div class="xb-custom-header-banner">
-		<div class="xb-container">
-			<div class="xb-header-image-frame">
+	<div class="uf-custom-header-banner">
+		<div class="uf-container">
+			<div class="uf-header-image-frame">
 				<?php the_header_image_tag(); ?>
 			</div>
 		</div>
 	</div>
 <?php endif; ?>
 
-<div class="xb-site-shell">
+<div class="uf-site-shell">

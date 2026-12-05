@@ -1,8 +1,8 @@
 <?php
 /**
- * Theme Settings page (Appearance -> xBack Settings) and dynamic CSS tokens.
+ * Theme Settings page (Appearance -> Ultra Fast Settings) and dynamic CSS tokens.
  *
- * @package xBack
+ * @package Ultra Fast
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,28 +14,28 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return array<string, array<string, mixed>>
  */
-function xback_get_presets() {
+function ultra_fast_get_presets() {
 	return array(
 		'liquid-glass'   => array(
-			'label'         => __( 'Liquid Glass', 'xback' ),
-			'description'   => __( 'Frosted translucent glass surfaces, borderless 6px architecture, and soft radial lighting.', 'xback' ),
-			'canvas_bg'     => '#eef1f5',
+			'label'         => __( 'White Liquid Glass', 'ultra-fast' ),
+			'description'   => __( 'Pure luminous white canvas with frosted translucent glass cards, 8px radius, and subtle crystal refraction.', 'ultra-fast' ),
+			'canvas_bg'     => '#ffffff',
 			'surface_bg'    => '#ffffff',
-			'accent'        => '#0d6e6e',
-			'accent_hover'  => '#095252',
+			'accent'        => '#0369a1',
+			'accent_hover'  => '#075985',
 			'heading'       => '#0f172a',
 			'body'          => '#334155',
 			'muted'         => '#475569',
-			'glass_opacity' => 18,
-			'glass_blur'    => 18,
-			'box_radius'    => 6,
+			'glass_opacity' => 62,
+			'glass_blur'    => 20,
+			'box_radius'    => 8,
 			'borderless'    => 1,
 			'ambient_glow'  => 1,
 			'is_dark'       => 0,
 		),
 		'default-white'  => array(
-			'label'         => __( 'Default White', 'xback' ),
-			'description'   => __( 'Crisp pure-white editorial layout with hairline structure and refined cobalt accents.', 'xback' ),
+			'label'         => __( 'Default White', 'ultra-fast' ),
+			'description'   => __( 'Crisp pure-white editorial layout with hairline structure and refined cobalt accents.', 'ultra-fast' ),
 			'canvas_bg'     => '#ffffff',
 			'surface_bg'    => '#ffffff',
 			'accent'        => '#1d4ed8',
@@ -51,8 +51,8 @@ function xback_get_presets() {
 			'is_dark'       => 0,
 		),
 		'flat-box'       => array(
-			'label'         => __( 'Flat Box', 'xback' ),
-			'description'   => __( 'Sharp 0px archival print geometry on warm paper canvas with structured 1px rules.', 'xback' ),
+			'label'         => __( 'Flat Box', 'ultra-fast' ),
+			'description'   => __( 'Sharp 0px archival print geometry on warm paper canvas with structured 1px rules.', 'ultra-fast' ),
 			'canvas_bg'     => '#f4f4f0',
 			'surface_bg'    => '#ffffff',
 			'accent'        => '#b93815',
@@ -68,8 +68,8 @@ function xback_get_presets() {
 			'is_dark'       => 0,
 		),
 		'midnight-glass' => array(
-			'label'         => __( 'Midnight Glass', 'xback' ),
-			'description'   => __( 'Smoked dark obsidian glass with high-contrast slate typography and coastal sky highlights.', 'xback' ),
+			'label'         => __( 'Midnight Glass', 'ultra-fast' ),
+			'description'   => __( 'Smoked dark obsidian glass with high-contrast slate typography and coastal sky highlights.', 'ultra-fast' ),
 			'canvas_bg'     => '#0b1117',
 			'surface_bg'    => '#1e293b',
 			'accent'        => '#38bdf8',
@@ -88,12 +88,12 @@ function xback_get_presets() {
 }
 
 /**
- * Return default option values for xBack.
+ * Return default option values for Ultra Fast.
  *
  * @return array<string, mixed>
  */
-function xback_get_defaults() {
-	$presets = xback_get_presets();
+function ultra_fast_get_defaults() {
+	$presets = ultra_fast_get_presets();
 	$base    = $presets['liquid-glass'];
 
 	return array(
@@ -111,6 +111,7 @@ function xback_get_defaults() {
 		'heading'              => $base['heading'],
 		'body'                 => $base['body'],
 		'muted'                => $base['muted'],
+		'show_featured_slider' => 1,
 		'show_breadcrumbs'     => 1,
 		'show_more_stories'    => 1,
 		'show_author_box'      => 1,
@@ -126,12 +127,12 @@ function xback_get_defaults() {
  *
  * @return array<string, mixed>
  */
-function xback_get_options() {
-	$saved = get_option( 'xback_options', array() );
+function ultra_fast_get_options() {
+	$saved = get_option( 'ultra_fast_options', array() );
 	if ( ! is_array( $saved ) ) {
 		$saved = array();
 	}
-	return wp_parse_args( $saved, xback_get_defaults() );
+	return wp_parse_args( $saved, ultra_fast_get_defaults() );
 }
 
 /**
@@ -140,7 +141,7 @@ function xback_get_options() {
  * @param string $hex Hex color string.
  * @return string
  */
-function xback_hex_to_rgb_triplet( $hex ) {
+function ultra_fast_hex_to_rgb_triplet( $hex ) {
 	$clean = ltrim( (string) $hex, '#' );
 	if ( 3 === strlen( $clean ) ) {
 		$clean = $clean[0] . $clean[0] . $clean[1] . $clean[1] . $clean[2] . $clean[2];
@@ -160,7 +161,7 @@ function xback_hex_to_rgb_triplet( $hex ) {
  * @param string $hex Hex color string.
  * @return float
  */
-function xback_hex_luminance( $hex ) {
+function ultra_fast_hex_luminance( $hex ) {
 	$clean = ltrim( (string) $hex, '#' );
 	if ( 3 === strlen( $clean ) ) {
 		$clean = $clean[0] . $clean[0] . $clean[1] . $clean[1] . $clean[2] . $clean[2];
@@ -185,11 +186,11 @@ function xback_hex_luminance( $hex ) {
  * @param array<string, mixed>|null $opts Optional pre-fetched options.
  * @return bool
  */
-function xback_is_dark_canvas( $opts = null ) {
+function ultra_fast_is_dark_canvas( $opts = null ) {
 	if ( null === $opts ) {
-		$opts = xback_get_options();
+		$opts = ultra_fast_get_options();
 	}
-	return xback_hex_luminance( $opts['canvas_bg'] ) < 0.2;
+	return ultra_fast_hex_luminance( $opts['canvas_bg'] ) < 0.2;
 }
 
 /**
@@ -198,13 +199,13 @@ function xback_is_dark_canvas( $opts = null ) {
  * @param mixed $input Raw submitted option array.
  * @return array<string, mixed>
  */
-function xback_sanitize_options( $input ) {
-	$defaults = xback_get_defaults();
+function ultra_fast_sanitize_options( $input ) {
+	$defaults = ultra_fast_get_defaults();
 	if ( ! is_array( $input ) ) {
 		return $defaults;
 	}
 
-	$allowed_presets  = array_keys( xback_get_presets() );
+	$allowed_presets  = array_keys( ultra_fast_get_presets() );
 	$allowed_sidebars = array( 'right', 'left', 'none' );
 
 	$output = array();
@@ -215,11 +216,12 @@ function xback_sanitize_options( $input ) {
 	$sidebar                    = isset( $input['sidebar_position'] ) ? sanitize_key( $input['sidebar_position'] ) : $defaults['sidebar_position'];
 	$output['sidebar_position'] = in_array( $sidebar, $allowed_sidebars, true ) ? $sidebar : $defaults['sidebar_position'];
 
-	$output['borderless']        = ! empty( $input['borderless'] ) ? 1 : 0;
-	$output['ambient_glow']      = ! empty( $input['ambient_glow'] ) ? 1 : 0;
-	$output['show_breadcrumbs']  = ! empty( $input['show_breadcrumbs'] ) ? 1 : 0;
-	$output['show_more_stories'] = ! empty( $input['show_more_stories'] ) ? 1 : 0;
-	$output['show_author_box']   = ! empty( $input['show_author_box'] ) ? 1 : 0;
+	$output['borderless']           = ! empty( $input['borderless'] ) ? 1 : 0;
+	$output['ambient_glow']         = ! empty( $input['ambient_glow'] ) ? 1 : 0;
+	$output['show_featured_slider'] = ! empty( $input['show_featured_slider'] ) ? 1 : 0;
+	$output['show_breadcrumbs']     = ! empty( $input['show_breadcrumbs'] ) ? 1 : 0;
+	$output['show_more_stories']    = ! empty( $input['show_more_stories'] ) ? 1 : 0;
+	$output['show_author_box']      = ! empty( $input['show_author_box'] ) ? 1 : 0;
 
 	$output['box_radius']    = isset( $input['box_radius'] ) ? max( 0, min( 24, (int) $input['box_radius'] ) ) : $defaults['box_radius'];
 	$output['glass_opacity'] = isset( $input['glass_opacity'] ) ? max( 5, min( 100, (int) $input['glass_opacity'] ) ) : $defaults['glass_opacity'];
@@ -251,40 +253,40 @@ function xback_sanitize_options( $input ) {
 /**
  * Register theme setting in WordPress Settings API.
  */
-function xback_register_settings() {
+function ultra_fast_register_settings() {
 	register_setting(
-		'xback_settings_group',
-		'xback_options',
+		'ultra_fast_settings_group',
+		'ultra_fast_options',
 		array(
 			'type'              => 'array',
-			'sanitize_callback' => 'xback_sanitize_options',
-			'default'           => xback_get_defaults(),
+			'sanitize_callback' => 'ultra_fast_sanitize_options',
+			'default'           => ultra_fast_get_defaults(),
 		)
 	);
 }
-add_action( 'admin_init', 'xback_register_settings' );
+add_action( 'admin_init', 'ultra_fast_register_settings' );
 
 /**
- * Add Appearance -> xBack Settings page.
+ * Add Appearance -> Ultra Fast Settings page.
  */
-function xback_add_settings_page() {
+function ultra_fast_add_settings_page() {
 	add_theme_page(
-		__( 'xBack Settings', 'xback' ),
-		__( 'xBack Settings', 'xback' ),
+		__( 'Ultra Fast Settings', 'ultra-fast' ),
+		__( 'Ultra Fast Settings', 'ultra-fast' ),
 		'edit_theme_options',
-		'xback-settings',
-		'xback_render_settings_page'
+		'ultra-fast-settings',
+		'ultra_fast_render_settings_page'
 	);
 }
-add_action( 'admin_menu', 'xback_add_settings_page' );
+add_action( 'admin_menu', 'ultra_fast_add_settings_page' );
 
 /**
- * Enqueue scoped admin styles and scripts ONLY on Appearance -> xBack Settings.
+ * Enqueue scoped admin styles and scripts ONLY on Appearance -> Ultra Fast Settings.
  *
  * @param string $hook_suffix Current admin screen hook suffix.
  */
-function xback_enqueue_admin_assets( $hook_suffix ) {
-	if ( 'appearance_page_xback-settings' !== $hook_suffix ) {
+function ultra_fast_enqueue_admin_assets( $hook_suffix ) {
+	if ( 'appearance_page_ultra-fast-settings' !== $hook_suffix ) {
 		return;
 	}
 
@@ -292,192 +294,192 @@ function xback_enqueue_admin_assets( $hook_suffix ) {
 	wp_enqueue_media();
 
 	wp_enqueue_style(
-		'xback-admin',
+		'ultra-fast-admin',
 		get_template_directory_uri() . '/assets/css/admin.css',
 		array( 'wp-color-picker' ),
-		XBACK_VERSION
+		ULTRA_FAST_VERSION
 	);
 
 	wp_enqueue_script(
-		'xback-admin',
+		'ultra-fast-admin',
 		get_template_directory_uri() . '/assets/js/admin.js',
 		array( 'jquery', 'wp-color-picker' ),
-		XBACK_VERSION,
+		ULTRA_FAST_VERSION,
 		true
 	);
 
 	wp_localize_script(
-		'xback-admin',
-		'xbackAdminData',
+		'ultra-fast-admin',
+		'ultraFastAdminData',
 		array(
-			'presets'     => xback_get_presets(),
-			'mediaTitle'  => __( 'Select Default Author Avatar', 'xback' ),
-			'mediaButton' => __( 'Use This Image', 'xback' ),
+			'presets'     => ultra_fast_get_presets(),
+			'mediaTitle'  => __( 'Select Default Author Avatar', 'ultra-fast' ),
+			'mediaButton' => __( 'Use This Image', 'ultra-fast' ),
 		)
 	);
 }
-add_action( 'admin_enqueue_scripts', 'xback_enqueue_admin_assets' );
+add_action( 'admin_enqueue_scripts', 'ultra_fast_enqueue_admin_assets' );
 
 /**
- * Render Appearance -> xBack Settings screen.
+ * Render Appearance -> Ultra Fast Settings screen.
  */
-function xback_render_settings_page() {
+function ultra_fast_render_settings_page() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
 
-	$xback_opts    = xback_get_options();
-	$xback_presets = xback_get_presets();
-	$xback_status  = function_exists( 'xback_get_seo_companion_status' ) ? xback_get_seo_companion_status() : array();
-	$xback_avatar  = ! empty( $xback_opts['author_bio_avatar_id'] )
-		? wp_get_attachment_image_url( (int) $xback_opts['author_bio_avatar_id'], 'thumbnail' )
+	$ultra_fast_opts    = ultra_fast_get_options();
+	$ultra_fast_presets = ultra_fast_get_presets();
+	$ultra_fast_status  = function_exists( 'ultra_fast_get_seo_companion_status' ) ? ultra_fast_get_seo_companion_status() : array();
+	$ultra_fast_avatar  = ! empty( $ultra_fast_opts['author_bio_avatar_id'] )
+		? wp_get_attachment_image_url( (int) $ultra_fast_opts['author_bio_avatar_id'], 'thumbnail' )
 		: '';
 	?>
-	<div class="wrap xb-admin-wrap">
-		<div class="xb-admin-header">
+	<div class="wrap uf-admin-wrap">
+		<div class="uf-admin-header">
 			<div>
-				<h1><?php esc_html_e( 'xBack Theme Settings', 'xback' ); ?></h1>
-				<p class="xb-admin-subtitle">
-					<?php esc_html_e( 'Configure design presets, sidebar layout, glass surface tokens, and accessible color variables.', 'xback' ); ?>
+				<h1><?php esc_html_e( 'Ultra Fast Theme Settings', 'ultra-fast' ); ?></h1>
+				<p class="uf-admin-subtitle">
+					<?php esc_html_e( 'Configure design presets, sidebar layout, glass surface tokens, and accessible color variables.', 'ultra-fast' ); ?>
 				</p>
 			</div>
-			<span class="xb-admin-version">
+			<span class="uf-admin-version">
 				<?php
 				/* translators: %s: theme version number */
-				printf( esc_html__( 'Version %s', 'xback' ), esc_html( XBACK_VERSION ) );
+				printf( esc_html__( 'Version %s', 'ultra-fast' ), esc_html( ULTRA_FAST_VERSION ) );
 				?>
 			</span>
 		</div>
 
-		<?php settings_errors( 'xback_options' ); ?>
+		<?php settings_errors( 'ultra_fast_options' ); ?>
 
-		<form method="post" action="options.php" class="xb-admin-form">
-			<?php settings_fields( 'xback_settings_group' ); ?>
+		<form method="post" action="options.php" class="uf-admin-form">
+			<?php settings_fields( 'ultra_fast_settings_group' ); ?>
 
-			<section class="xb-admin-card" aria-labelledby="xb-section-presets">
-				<h2 id="xb-section-presets"><?php esc_html_e( '1-Click Design Presets', 'xback' ); ?></h2>
-				<p class="description"><?php esc_html_e( 'Choosing a preset updates surface opacity, blur, radius, border mode, and all 7 WCAG AA color tokens automatically.', 'xback' ); ?></p>
-				<div class="xb-preset-grid" role="radiogroup" aria-labelledby="xb-section-presets">
-					<?php foreach ( $xback_presets as $xback_slug => $xback_preset ) : ?>
-						<?php $xback_checked = ( $xback_opts['preset'] === $xback_slug ); ?>
-						<label class="xb-preset-tile <?php echo $xback_checked ? 'is-selected' : ''; ?>" data-preset="<?php echo esc_attr( $xback_slug ); ?>">
+			<section class="uf-admin-card" aria-labelledby="uf-section-presets">
+				<h2 id="uf-section-presets"><?php esc_html_e( '1-Click Design Presets', 'ultra-fast' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Choosing a preset updates surface opacity, blur, radius, border mode, and all 7 WCAG AA color tokens automatically.', 'ultra-fast' ); ?></p>
+				<div class="uf-preset-grid" role="radiogroup" aria-labelledby="uf-section-presets">
+					<?php foreach ( $ultra_fast_presets as $ultra_fast_slug => $ultra_fast_preset ) : ?>
+						<?php $ultra_fast_checked = ( $ultra_fast_opts['preset'] === $ultra_fast_slug ); ?>
+						<label class="uf-preset-tile <?php echo $ultra_fast_checked ? 'is-selected' : ''; ?>" data-preset="<?php echo esc_attr( $ultra_fast_slug ); ?>">
 							<input
 								type="radio"
-								name="xback_options[preset]"
-								value="<?php echo esc_attr( $xback_slug ); ?>"
-								class="xb-preset-radio"
-								<?php checked( $xback_checked ); ?>
+								name="ultra_fast_options[preset]"
+								value="<?php echo esc_attr( $ultra_fast_slug ); ?>"
+								class="uf-preset-radio"
+								<?php checked( $ultra_fast_checked ); ?>
 							/>
-							<span class="xb-preset-swatch" style="background-color: <?php echo esc_attr( $xback_preset['canvas_bg'] ); ?>;">
-								<span class="xb-preset-swatch-card" style="background-color: <?php echo esc_attr( $xback_preset['surface_bg'] ); ?>; border-radius: <?php echo esc_attr( min( 8, (int) $xback_preset['box_radius'] ) ); ?>px;">
-									<span class="xb-preset-swatch-accent" style="background-color: <?php echo esc_attr( $xback_preset['accent'] ); ?>;"></span>
-									<span class="xb-preset-swatch-line" style="background-color: <?php echo esc_attr( $xback_preset['heading'] ); ?>;"></span>
+							<span class="uf-preset-swatch" style="background-color: <?php echo esc_attr( $ultra_fast_preset['canvas_bg'] ); ?>;">
+								<span class="uf-preset-swatch-card" style="background-color: <?php echo esc_attr( $ultra_fast_preset['surface_bg'] ); ?>; border-radius: <?php echo esc_attr( min( 8, (int) $ultra_fast_preset['box_radius'] ) ); ?>px;">
+									<span class="uf-preset-swatch-accent" style="background-color: <?php echo esc_attr( $ultra_fast_preset['accent'] ); ?>;"></span>
+									<span class="uf-preset-swatch-line" style="background-color: <?php echo esc_attr( $ultra_fast_preset['heading'] ); ?>;"></span>
 								</span>
 							</span>
-							<span class="xb-preset-title"><?php echo esc_html( $xback_preset['label'] ); ?></span>
-							<span class="xb-preset-desc"><?php echo esc_html( $xback_preset['description'] ); ?></span>
+							<span class="uf-preset-title"><?php echo esc_html( $ultra_fast_preset['label'] ); ?></span>
+							<span class="uf-preset-desc"><?php echo esc_html( $ultra_fast_preset['description'] ); ?></span>
 						</label>
 					<?php endforeach; ?>
 				</div>
 			</section>
 
-			<div class="xb-admin-columns">
-				<section class="xb-admin-card" aria-labelledby="xb-section-layout">
-					<h2 id="xb-section-layout"><?php esc_html_e( 'Layout & Surface Geometry', 'xback' ); ?></h2>
+			<div class="uf-admin-columns">
+				<section class="uf-admin-card" aria-labelledby="uf-section-layout">
+					<h2 id="uf-section-layout"><?php esc_html_e( 'Layout & Surface Geometry', 'ultra-fast' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<tr>
 							<th scope="row">
-								<label for="xb-sidebar-position"><?php esc_html_e( 'Sidebar Position', 'xback' ); ?></label>
+								<label for="uf-sidebar-position"><?php esc_html_e( 'Sidebar Position', 'ultra-fast' ); ?></label>
 							</th>
 							<td>
-								<select id="xb-sidebar-position" name="xback_options[sidebar_position]">
-									<option value="right" <?php selected( $xback_opts['sidebar_position'], 'right' ); ?>><?php esc_html_e( 'Right Sidebar (Default)', 'xback' ); ?></option>
-									<option value="left" <?php selected( $xback_opts['sidebar_position'], 'left' ); ?>><?php esc_html_e( 'Left Sidebar', 'xback' ); ?></option>
-									<option value="none" <?php selected( $xback_opts['sidebar_position'], 'none' ); ?>><?php esc_html_e( 'No Sidebar (Centered Single Column)', 'xback' ); ?></option>
+								<select id="uf-sidebar-position" name="ultra_fast_options[sidebar_position]">
+									<option value="right" <?php selected( $ultra_fast_opts['sidebar_position'], 'right' ); ?>><?php esc_html_e( 'Right Sidebar (Default)', 'ultra-fast' ); ?></option>
+									<option value="left" <?php selected( $ultra_fast_opts['sidebar_position'], 'left' ); ?>><?php esc_html_e( 'Left Sidebar', 'ultra-fast' ); ?></option>
+									<option value="none" <?php selected( $ultra_fast_opts['sidebar_position'], 'none' ); ?>><?php esc_html_e( 'No Sidebar (Centered Single Column)', 'ultra-fast' ); ?></option>
 								</select>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Card Border Mode', 'xback' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Card Border Mode', 'ultra-fast' ); ?></th>
 							<td>
 								<label>
-									<input type="checkbox" id="xb-borderless" name="xback_options[borderless]" value="1" <?php checked( ! empty( $xback_opts['borderless'] ) ); ?> />
-									<?php esc_html_e( 'Enable Non-Border surface mode (keeps form fields crisply defined)', 'xback' ); ?>
+									<input type="checkbox" id="uf-borderless" name="ultra_fast_options[borderless]" value="1" <?php checked( ! empty( $ultra_fast_opts['borderless'] ) ); ?> />
+									<?php esc_html_e( 'Enable Non-Border surface mode (keeps form fields crisply defined)', 'ultra-fast' ); ?>
 								</label>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Ambient Lighting', 'xback' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Ambient Lighting', 'ultra-fast' ); ?></th>
 							<td>
 								<label>
-									<input type="checkbox" id="xb-ambient-glow" name="xback_options[ambient_glow]" value="1" <?php checked( ! empty( $xback_opts['ambient_glow'] ) ); ?> />
-									<?php esc_html_e( 'Enable smooth radial ambient wash behind translucent surfaces', 'xback' ); ?>
+									<input type="checkbox" id="uf-ambient-glow" name="ultra_fast_options[ambient_glow]" value="1" <?php checked( ! empty( $ultra_fast_opts['ambient_glow'] ) ); ?> />
+									<?php esc_html_e( 'Enable smooth radial ambient wash behind translucent surfaces', 'ultra-fast' ); ?>
 								</label>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<label for="xb-box-radius"><?php esc_html_e( 'Corner Radius', 'xback' ); ?></label>
+								<label for="uf-box-radius"><?php esc_html_e( 'Corner Radius', 'ultra-fast' ); ?></label>
 							</th>
 							<td>
-								<div class="xb-range-row">
-									<input type="range" id="xb-box-radius" name="xback_options[box_radius]" min="0" max="24" step="1" value="<?php echo esc_attr( $xback_opts['box_radius'] ); ?>" data-unit="px" />
-									<output for="xb-box-radius"><?php echo esc_html( $xback_opts['box_radius'] . 'px' ); ?></output>
+								<div class="uf-range-row">
+									<input type="range" id="uf-box-radius" name="ultra_fast_options[box_radius]" min="0" max="24" step="1" value="<?php echo esc_attr( $ultra_fast_opts['box_radius'] ); ?>" data-unit="px" />
+									<output for="uf-box-radius"><?php echo esc_html( $ultra_fast_opts['box_radius'] . 'px' ); ?></output>
 								</div>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<label for="xb-glass-opacity"><?php esc_html_e( 'Surface Opacity', 'xback' ); ?></label>
+								<label for="uf-glass-opacity"><?php esc_html_e( 'Surface Opacity', 'ultra-fast' ); ?></label>
 							</th>
 							<td>
-								<div class="xb-range-row">
-									<input type="range" id="xb-glass-opacity" name="xback_options[glass_opacity]" min="5" max="100" step="1" value="<?php echo esc_attr( $xback_opts['glass_opacity'] ); ?>" data-unit="%" />
-									<output for="xb-glass-opacity"><?php echo esc_html( $xback_opts['glass_opacity'] . '%' ); ?></output>
+								<div class="uf-range-row">
+									<input type="range" id="uf-glass-opacity" name="ultra_fast_options[glass_opacity]" min="5" max="100" step="1" value="<?php echo esc_attr( $ultra_fast_opts['glass_opacity'] ); ?>" data-unit="%" />
+									<output for="uf-glass-opacity"><?php echo esc_html( $ultra_fast_opts['glass_opacity'] . '%' ); ?></output>
 								</div>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row">
-								<label for="xb-glass-blur"><?php esc_html_e( 'Backdrop Blur', 'xback' ); ?></label>
+								<label for="uf-glass-blur"><?php esc_html_e( 'Backdrop Blur', 'ultra-fast' ); ?></label>
 							</th>
 							<td>
-								<div class="xb-range-row">
-									<input type="range" id="xb-glass-blur" name="xback_options[glass_blur]" min="0" max="32" step="1" value="<?php echo esc_attr( $xback_opts['glass_blur'] ); ?>" data-unit="px" />
-									<output for="xb-glass-blur"><?php echo esc_html( $xback_opts['glass_blur'] . 'px' ); ?></output>
+								<div class="uf-range-row">
+									<input type="range" id="uf-glass-blur" name="ultra_fast_options[glass_blur]" min="0" max="32" step="1" value="<?php echo esc_attr( $ultra_fast_opts['glass_blur'] ); ?>" data-unit="px" />
+									<output for="uf-glass-blur"><?php echo esc_html( $ultra_fast_opts['glass_blur'] . 'px' ); ?></output>
 								</div>
 							</td>
 						</tr>
 					</table>
 				</section>
 
-				<section class="xb-admin-card" aria-labelledby="xb-section-colors">
-					<h2 id="xb-section-colors"><?php esc_html_e( 'Color Tokens (WCAG AA)', 'xback' ); ?></h2>
+				<section class="uf-admin-card" aria-labelledby="uf-section-colors">
+					<h2 id="uf-section-colors"><?php esc_html_e( 'Color Tokens (WCAG AA)', 'ultra-fast' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<?php
-						$xback_color_fields = array(
-							'canvas_bg'    => __( 'Canvas Background', 'xback' ),
-							'surface_bg'   => __( 'Surface / Glass Tint', 'xback' ),
-							'accent'       => __( 'Accent Color', 'xback' ),
-							'accent_hover' => __( 'Accent Hover', 'xback' ),
-							'heading'      => __( 'Heading Ink', 'xback' ),
-							'body'         => __( 'Body Text Ink', 'xback' ),
-							'muted'        => __( 'Muted Metadata Ink', 'xback' ),
+						$ultra_fast_color_fields = array(
+							'canvas_bg'    => __( 'Canvas Background', 'ultra-fast' ),
+							'surface_bg'   => __( 'Surface / Glass Tint', 'ultra-fast' ),
+							'accent'       => __( 'Accent Color', 'ultra-fast' ),
+							'accent_hover' => __( 'Accent Hover', 'ultra-fast' ),
+							'heading'      => __( 'Heading Ink', 'ultra-fast' ),
+							'body'         => __( 'Body Text Ink', 'ultra-fast' ),
+							'muted'        => __( 'Muted Metadata Ink', 'ultra-fast' ),
 						);
-						foreach ( $xback_color_fields as $xback_key => $xback_label ) :
+						foreach ( $ultra_fast_color_fields as $ultra_fast_key => $ultra_fast_label ) :
 							?>
 							<tr>
 								<th scope="row">
-									<label for="xb-color-<?php echo esc_attr( $xback_key ); ?>"><?php echo esc_html( $xback_label ); ?></label>
+									<label for="uf-color-<?php echo esc_attr( $ultra_fast_key ); ?>"><?php echo esc_html( $ultra_fast_label ); ?></label>
 								</th>
 								<td>
 									<input
 										type="text"
-										id="xb-color-<?php echo esc_attr( $xback_key ); ?>"
-										name="xback_options[<?php echo esc_attr( $xback_key ); ?>]"
-										value="<?php echo esc_attr( $xback_opts[ $xback_key ] ); ?>"
-										class="xb-color-picker"
-										data-color-key="<?php echo esc_attr( $xback_key ); ?>"
+										id="uf-color-<?php echo esc_attr( $ultra_fast_key ); ?>"
+										name="ultra_fast_options[<?php echo esc_attr( $ultra_fast_key ); ?>]"
+										value="<?php echo esc_attr( $ultra_fast_opts[ $ultra_fast_key ] ); ?>"
+										class="uf-color-picker"
+										data-color-key="<?php echo esc_attr( $ultra_fast_key ); ?>"
 									/>
 								</td>
 							</tr>
@@ -486,107 +488,111 @@ function xback_render_settings_page() {
 				</section>
 			</div>
 
-			<section class="xb-admin-card" aria-labelledby="xb-section-editorial">
-				<h2 id="xb-section-editorial"><?php esc_html_e( 'Editorial Elements & Navigation', 'xback' ); ?></h2>
+			<section class="uf-admin-card" aria-labelledby="uf-section-editorial">
+				<h2 id="uf-section-editorial"><?php esc_html_e( 'Editorial Elements & Navigation', 'ultra-fast' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Template Toggles', 'xback' ); ?></th>
-						<td class="xb-checkbox-stack">
+						<th scope="row"><?php esc_html_e( 'Template Toggles', 'ultra-fast' ); ?></th>
+						<td class="uf-checkbox-stack">
 							<label>
-								<input type="checkbox" name="xback_options[show_breadcrumbs]" value="1" <?php checked( ! empty( $xback_opts['show_breadcrumbs'] ) ); ?> />
-								<?php esc_html_e( 'Display semantic breadcrumb navigation on interior views', 'xback' ); ?>
+								<input type="checkbox" name="ultra_fast_options[show_featured_slider]" value="1" <?php checked( ! empty( $ultra_fast_opts['show_featured_slider'] ) ); ?> />
+								<?php esc_html_e( 'Display animated Featured Articles slideshow on the homepage', 'ultra-fast' ); ?>
 							</label>
 							<label>
-								<input type="checkbox" name="xback_options[show_author_box]" value="1" <?php checked( ! empty( $xback_opts['show_author_box'] ) ); ?> />
-								<?php esc_html_e( 'Display author biography card below single articles', 'xback' ); ?>
+								<input type="checkbox" name="ultra_fast_options[show_breadcrumbs]" value="1" <?php checked( ! empty( $ultra_fast_opts['show_breadcrumbs'] ) ); ?> />
+								<?php esc_html_e( 'Display semantic breadcrumb navigation on interior views', 'ultra-fast' ); ?>
 							</label>
 							<label>
-								<input type="checkbox" name="xback_options[show_more_stories]" value="1" <?php checked( ! empty( $xback_opts['show_more_stories'] ) ); ?> />
-								<?php esc_html_e( 'Display "More Stories" showcase band above the footer on single posts', 'xback' ); ?>
+								<input type="checkbox" name="ultra_fast_options[show_author_box]" value="1" <?php checked( ! empty( $ultra_fast_opts['show_author_box'] ) ); ?> />
+								<?php esc_html_e( 'Display author biography card below single articles', 'ultra-fast' ); ?>
+							</label>
+							<label>
+								<input type="checkbox" name="ultra_fast_options[show_more_stories]" value="1" <?php checked( ! empty( $ultra_fast_opts['show_more_stories'] ) ); ?> />
+								<?php esc_html_e( 'Display "More Stories" showcase band above the footer on single posts', 'ultra-fast' ); ?>
 							</label>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row">
-							<label for="xb-cta-label"><?php esc_html_e( 'Header Action Button', 'xback' ); ?></label>
+							<label for="uf-cta-label"><?php esc_html_e( 'Header Action Button', 'ultra-fast' ); ?></label>
 						</th>
 						<td>
-							<div class="xb-inline-fields">
-								<input type="text" id="xb-cta-label" name="xback_options[cta_label]" value="<?php echo esc_attr( $xback_opts['cta_label'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'Optional button label (e.g., Subscribe)', 'xback' ); ?>" />
-								<input type="text" id="xb-cta-url" name="xback_options[cta_url]" value="<?php echo esc_attr( $xback_opts['cta_url'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'URL or #anchor', 'xback' ); ?>" aria-label="<?php esc_attr_e( 'Header Action Button URL', 'xback' ); ?>" />
+							<div class="uf-inline-fields">
+								<input type="text" id="uf-cta-label" name="ultra_fast_options[cta_label]" value="<?php echo esc_attr( $ultra_fast_opts['cta_label'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'Optional button label (e.g., Subscribe)', 'ultra-fast' ); ?>" />
+								<input type="text" id="uf-cta-url" name="ultra_fast_options[cta_url]" value="<?php echo esc_attr( $ultra_fast_opts['cta_url'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'URL or #anchor', 'ultra-fast' ); ?>" aria-label="<?php esc_attr_e( 'Header Action Button URL', 'ultra-fast' ); ?>" />
 							</div>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row">
-							<label for="xb-footer-tagline"><?php esc_html_e( 'Footer Tagline', 'xback' ); ?></label>
+							<label for="uf-footer-tagline"><?php esc_html_e( 'Footer Tagline', 'ultra-fast' ); ?></label>
 						</th>
 						<td>
-							<textarea id="xb-footer-tagline" name="xback_options[footer_tagline]" rows="2" class="large-text" placeholder="<?php esc_attr_e( 'Optional short publication note shown in the footer.', 'xback' ); ?>"><?php echo esc_textarea( $xback_opts['footer_tagline'] ); ?></textarea>
+							<textarea id="uf-footer-tagline" name="ultra_fast_options[footer_tagline]" rows="2" class="large-text" placeholder="<?php esc_attr_e( 'Optional short publication note shown in the footer.', 'ultra-fast' ); ?>"><?php echo esc_textarea( $ultra_fast_opts['footer_tagline'] ); ?></textarea>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Fallback Author Avatar', 'xback' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Fallback Author Avatar', 'ultra-fast' ); ?></th>
 						<td>
-							<div class="xb-media-picker">
-								<input type="hidden" id="xb-avatar-id" name="xback_options[author_bio_avatar_id]" value="<?php echo esc_attr( (int) $xback_opts['author_bio_avatar_id'] ); ?>" />
-								<div id="xb-avatar-preview" class="xb-avatar-preview">
-									<?php if ( $xback_avatar ) : ?>
-										<img src="<?php echo esc_url( $xback_avatar ); ?>" alt="" width="48" height="48" />
+							<div class="uf-media-picker">
+								<input type="hidden" id="uf-avatar-id" name="ultra_fast_options[author_bio_avatar_id]" value="<?php echo esc_attr( (int) $ultra_fast_opts['author_bio_avatar_id'] ); ?>" />
+								<div id="uf-avatar-preview" class="uf-avatar-preview">
+									<?php if ( $ultra_fast_avatar ) : ?>
+										<img src="<?php echo esc_url( $ultra_fast_avatar ); ?>" alt="" width="48" height="48" />
 									<?php else : ?>
 										<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/default-avatar.svg' ); ?>" alt="" width="48" height="48" />
 									<?php endif; ?>
 								</div>
-								<button type="button" class="button" id="xb-avatar-select"><?php esc_html_e( 'Choose Image', 'xback' ); ?></button>
-								<button type="button" class="button" id="xb-avatar-clear" <?php disabled( empty( $xback_opts['author_bio_avatar_id'] ) ); ?>><?php esc_html_e( 'Reset Default', 'xback' ); ?></button>
+								<button type="button" class="button" id="uf-avatar-select"><?php esc_html_e( 'Choose Image', 'ultra-fast' ); ?></button>
+								<button type="button" class="button" id="uf-avatar-clear" <?php disabled( empty( $ultra_fast_opts['author_bio_avatar_id'] ) ); ?>><?php esc_html_e( 'Reset Default', 'ultra-fast' ); ?></button>
 							</div>
-							<p class="description"><?php esc_html_e( 'Social icons are managed natively under Appearance -> Menus -> Social Links Menu.', 'xback' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Social icons are managed natively under Appearance -> Menus -> Social Links Menu.', 'ultra-fast' ); ?></p>
 						</td>
 					</tr>
 				</table>
 			</section>
 
-			<?php if ( ! empty( $xback_status ) ) : ?>
-				<section class="xb-admin-card xb-status-card" aria-labelledby="xb-section-seo-status">
-					<h2 id="xb-section-seo-status"><?php esc_html_e( 'SEO & Structured Data Integration', 'xback' ); ?></h2>
-					<?php if ( ! empty( $xback_status['companion_active'] ) ) : ?>
-						<p class="xb-status-pill is-active"><?php esc_html_e( 'xBack Companion Active', 'xback' ); ?></p>
+			<?php if ( ! empty( $ultra_fast_status ) ) : ?>
+				<section class="uf-admin-card uf-status-card" aria-labelledby="uf-section-seo-status">
+					<h2 id="uf-section-seo-status"><?php esc_html_e( 'SEO & Structured Data Integration', 'ultra-fast' ); ?></h2>
+					<?php if ( ! empty( $ultra_fast_status['companion_active'] ) ) : ?>
+						<p class="uf-status-pill is-active"><?php esc_html_e( 'Ultra Fast Companion Active', 'ultra-fast' ); ?></p>
 						<p class="description">
-							<?php esc_html_e( 'Technical SEO, Schema.org @graph JSON-LD, and /llms.txt are managed via Settings -> xBack Companion.', 'xback' ); ?>
+							<?php esc_html_e( 'Technical SEO, Schema.org @graph JSON-LD, and /llms.txt are managed via Settings -> Ultra Fast Companion.', 'ultra-fast' ); ?>
 						</p>
 						<p>
-							<a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=xback-companion' ) ); ?>"><?php esc_html_e( 'Open Companion Settings', 'xback' ); ?></a>
+							<a class="button" href="<?php echo esc_url( admin_url( 'options-general.php?page=ultra-fast-companion' ) ); ?>"><?php esc_html_e( 'Open Companion Settings', 'ultra-fast' ); ?></a>
 						</p>
-					<?php elseif ( ! empty( $xback_status['seo_plugin_name'] ) ) : ?>
-						<p class="xb-status-pill is-active">
+					<?php elseif ( ! empty( $ultra_fast_status['seo_plugin_name'] ) ) : ?>
+						<p class="uf-status-pill is-active">
 							<?php
 							/* translators: %s: detected SEO plugin name */
-							printf( esc_html__( 'SEO Plugin Active: %s', 'xback' ), esc_html( $xback_status['seo_plugin_name'] ) );
+							printf( esc_html__( 'SEO Plugin Active: %s', 'ultra-fast' ), esc_html( $ultra_fast_status['seo_plugin_name'] ) );
 							?>
 						</p>
-						<p class="description"><?php esc_html_e( 'xBack stays strictly presentational so your SEO plugin manages metadata and structured data cleanly without conflicts.', 'xback' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Ultra Fast stays strictly presentational so your SEO plugin manages metadata and structured data cleanly without conflicts.', 'ultra-fast' ); ?></p>
 					<?php else : ?>
-						<p class="xb-status-pill"><?php esc_html_e( 'Theme-Only Presentational Mode', 'xback' ); ?></p>
+						<p class="uf-status-pill"><?php esc_html_e( 'Theme-Only Presentational Mode', 'ultra-fast' ); ?></p>
 						<p class="description">
-							<?php esc_html_e( 'Following WordPress.org best practices, xBack keeps SEO metadata out of the theme. Activate the optional xBack Companion plugin or browse compatible SEO plugins from the WordPress.org directory.', 'xback' ); ?>
+							<?php esc_html_e( 'Following WordPress.org best practices, Ultra Fast keeps SEO metadata out of the theme. Activate the optional Ultra Fast Companion plugin or browse compatible SEO plugins from the WordPress.org directory.', 'ultra-fast' ); ?>
 						</p>
-						<p class="xb-status-actions">
-							<?php if ( ! empty( $xback_status['companion_installed'] ) && current_user_can( 'activate_plugins' ) ) : ?>
+						<p class="uf-status-actions">
+							<?php if ( ! empty( $ultra_fast_status['companion_installed'] ) && current_user_can( 'activate_plugins' ) ) : ?>
 								<?php
-								$xback_activate_url = wp_nonce_url(
-									admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $xback_status['companion_file'] ) ),
-									'activate-plugin_' . $xback_status['companion_file']
+								$ultra_fast_activate_url = wp_nonce_url(
+									admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $ultra_fast_status['companion_file'] ) ),
+									'activate-plugin_' . $ultra_fast_status['companion_file']
 								);
 								?>
-								<a class="button button-primary" href="<?php echo esc_url( $xback_activate_url ); ?>"><?php esc_html_e( 'Activate xBack Companion', 'xback' ); ?></a>
+								<a class="button button-primary" href="<?php echo esc_url( $ultra_fast_activate_url ); ?>"><?php esc_html_e( 'Activate Ultra Fast Companion', 'ultra-fast' ); ?></a>
 							<?php endif; ?>
-							<a class="button" href="<?php echo esc_url( admin_url( 'plugin-install.php?s=seo&tab=search&type=term' ) ); ?>"><?php esc_html_e( 'Browse SEO Plugins on WordPress.org', 'xback' ); ?></a>
+							<a class="button" href="<?php echo esc_url( admin_url( 'plugin-install.php?s=seo&tab=search&type=term' ) ); ?>"><?php esc_html_e( 'Browse SEO Plugins on WordPress.org', 'ultra-fast' ); ?></a>
 						</p>
 					<?php endif; ?>
 				</section>
 			<?php endif; ?>
 
-			<?php submit_button( __( 'Save xBack Settings', 'xback' ) ); ?>
+			<?php submit_button( __( 'Save Ultra Fast Settings', 'ultra-fast' ) ); ?>
 		</form>
 	</div>
 	<?php
@@ -595,52 +601,52 @@ function xback_render_settings_page() {
 /**
  * Build the @font-face declarations and :root CSS custom property sheet.
  *
- * Output cleanly via wp_add_inline_style( 'xback-theme', xback_build_dynamic_css() ).
+ * Output cleanly via wp_add_inline_style( 'ultra-fast-theme', ultra_fast_build_dynamic_css() ).
  *
  * @return string
  */
-function xback_build_dynamic_css() {
-	$opts          = xback_get_options();
+function ultra_fast_build_dynamic_css() {
+	$opts          = ultra_fast_get_options();
 	$font_dir_uri  = get_template_directory_uri() . '/assets/fonts';
-	$surface_rgb   = xback_hex_to_rgb_triplet( $opts['surface_bg'] );
-	$accent_rgb    = xback_hex_to_rgb_triplet( $opts['accent'] );
-	$is_dark       = xback_is_dark_canvas( $opts );
+	$surface_rgb   = ultra_fast_hex_to_rgb_triplet( $opts['surface_bg'] );
+	$accent_rgb    = ultra_fast_hex_to_rgb_triplet( $opts['accent'] );
+	$is_dark       = ultra_fast_is_dark_canvas( $opts );
 	$alpha         = max( 0.05, min( 1.0, ( (int) $opts['glass_opacity'] ) / 100 ) );
-	$alpha_strong  = min( 1.0, $alpha + ( $is_dark ? 0.34 : 0.42 ) );
-	$alpha_subtle  = max( 0.06, $alpha * 0.65 );
-	$accent_ink    = ( xback_hex_luminance( $opts['accent'] ) > 0.38 ) ? '#0b1117' : '#ffffff';
-	$border_color  = $is_dark ? 'rgba(226, 232, 240, 0.14)' : 'rgba(15, 23, 42, 0.10)';
-	$border_strong = $is_dark ? 'rgba(226, 232, 240, 0.24)' : 'rgba(15, 23, 42, 0.20)';
-	$input_bg      = $is_dark ? 'rgba(15, 23, 42, 0.65)' : 'rgba(15, 23, 42, 0.045)';
-	$code_bg       = $is_dark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(15, 23, 42, 0.06)';
+	$alpha_strong  = min( 1.0, $alpha + ( $is_dark ? 0.34 : 0.24 ) );
+	$alpha_subtle  = max( 0.08, $alpha * 0.55 );
+	$accent_ink    = ( ultra_fast_hex_luminance( $opts['accent'] ) > 0.38 ) ? '#0b1117' : '#ffffff';
+	$border_color  = $is_dark ? 'rgba(226, 232, 240, 0.14)' : 'rgba(15, 23, 42, 0.09)';
+	$border_strong = $is_dark ? 'rgba(226, 232, 240, 0.24)' : 'rgba(15, 23, 42, 0.18)';
+	$input_bg      = $is_dark ? 'rgba(15, 23, 42, 0.65)' : 'rgba(15, 23, 42, 0.04)';
+	$code_bg       = $is_dark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(15, 23, 42, 0.055)';
 	$shadow        = $is_dark
-		? '0 14px 34px -14px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.05) inset'
-		: '0 12px 30px -14px rgba(15, 23, 42, 0.12), 0 1px 0 rgba(255, 255, 255, 0.65) inset';
+		? '0 14px 34px -14px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.06) inset'
+		: '0 12px 34px -14px rgba(15, 23, 42, 0.11), 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 0 rgba(255, 255, 255, 0.96) inset';
 
 	$css  = "@font-face{font-family:'Inter';src:url('" . esc_url_raw( $font_dir_uri . '/inter-variable-latin.woff2' ) . "') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}";
 	$css .= "@font-face{font-family:'Manrope';src:url('" . esc_url_raw( $font_dir_uri . '/manrope-variable-latin.woff2' ) . "') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;}";
 	$css .= ':root{';
-	$css .= '--xb-canvas:' . $opts['canvas_bg'] . ';';
-	$css .= '--xb-surface-hex:' . $opts['surface_bg'] . ';';
-	$css .= '--xb-surface-rgb:' . $surface_rgb . ';';
-	$css .= '--xb-accent:' . $opts['accent'] . ';';
-	$css .= '--xb-accent-rgb:' . $accent_rgb . ';';
-	$css .= '--xb-accent-hover:' . $opts['accent_hover'] . ';';
-	$css .= '--xb-accent-ink:' . $accent_ink . ';';
-	$css .= '--xb-heading:' . $opts['heading'] . ';';
-	$css .= '--xb-body:' . $opts['body'] . ';';
-	$css .= '--xb-muted:' . $opts['muted'] . ';';
-	$css .= '--xb-glass-alpha:' . number_format( $alpha, 2, '.', '' ) . ';';
-	$css .= '--xb-glass-alpha-strong:' . number_format( $alpha_strong, 2, '.', '' ) . ';';
-	$css .= '--xb-glass-alpha-subtle:' . number_format( $alpha_subtle, 2, '.', '' ) . ';';
-	$css .= '--xb-glass-blur:' . (int) $opts['glass_blur'] . 'px;';
-	$css .= '--xb-radius:' . (int) $opts['box_radius'] . 'px;';
-	$css .= '--xb-radius-sm:' . max( 0, (int) $opts['box_radius'] - 2 ) . 'px;';
-	$css .= '--xb-border:' . $border_color . ';';
-	$css .= '--xb-border-strong:' . $border_strong . ';';
-	$css .= '--xb-input-bg:' . $input_bg . ';';
-	$css .= '--xb-code-bg:' . $code_bg . ';';
-	$css .= '--xb-shadow:' . $shadow . ';';
+	$css .= '--uf-canvas:' . $opts['canvas_bg'] . ';';
+	$css .= '--uf-surface-hex:' . $opts['surface_bg'] . ';';
+	$css .= '--uf-surface-rgb:' . $surface_rgb . ';';
+	$css .= '--uf-accent:' . $opts['accent'] . ';';
+	$css .= '--uf-accent-rgb:' . $accent_rgb . ';';
+	$css .= '--uf-accent-hover:' . $opts['accent_hover'] . ';';
+	$css .= '--uf-accent-ink:' . $accent_ink . ';';
+	$css .= '--uf-heading:' . $opts['heading'] . ';';
+	$css .= '--uf-body:' . $opts['body'] . ';';
+	$css .= '--uf-muted:' . $opts['muted'] . ';';
+	$css .= '--uf-glass-alpha:' . number_format( $alpha, 2, '.', '' ) . ';';
+	$css .= '--uf-glass-alpha-strong:' . number_format( $alpha_strong, 2, '.', '' ) . ';';
+	$css .= '--uf-glass-alpha-subtle:' . number_format( $alpha_subtle, 2, '.', '' ) . ';';
+	$css .= '--uf-glass-blur:' . (int) $opts['glass_blur'] . 'px;';
+	$css .= '--uf-radius:' . (int) $opts['box_radius'] . 'px;';
+	$css .= '--uf-radius-sm:' . max( 0, (int) $opts['box_radius'] - 2 ) . 'px;';
+	$css .= '--uf-border:' . $border_color . ';';
+	$css .= '--uf-border-strong:' . $border_strong . ';';
+	$css .= '--uf-input-bg:' . $input_bg . ';';
+	$css .= '--uf-code-bg:' . $code_bg . ';';
+	$css .= '--uf-shadow:' . $shadow . ';';
 	$css .= '}';
 
 	return $css;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   xBack Block & Classic Editor Stylesheet
+   Ultra Fast Block & Classic Editor Stylesheet
    Mirrors front-end editorial typography and custom block styles.
    ========================================================================== */
 
@@ -25,12 +25,12 @@ body.mce-content-body,
 }
 
 .editor-styles-wrapper a {
-	color: #0d6e6e;
+	color: #0369a1;
 }
 
 .editor-styles-wrapper blockquote {
 	padding: 1rem 1.35rem;
-	border-inline-start: 3px solid #0d6e6e;
+	border-inline-start: 3px solid #0369a1;
 	background-color: rgba(15, 23, 42, 0.035);
 	border-radius: 0 4px 4px 0;
 }
@@ -59,7 +59,7 @@ body.mce-content-body,
 }
 
 /* Custom Block Style Parity */
-.is-style-xback-liquid-glass {
+.is-style-ultra-fast-liquid-glass {
 	padding: 24px;
 	background-color: rgba(255, 255, 255, 0.72);
 	border: 1px solid rgba(15, 23, 42, 0.1);
@@ -67,16 +67,16 @@ body.mce-content-body,
 	box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.14);
 }
 
-.is-style-xback-glass-quote {
+.is-style-ultra-fast-glass-quote {
 	padding: 1.3rem 1.5rem;
 	background-color: rgba(13, 110, 110, 0.06);
-	border-inline-start: 4px solid #0d6e6e;
+	border-inline-start: 4px solid #0369a1;
 	border-radius: 6px;
 }
 
-.is-style-xback-editorial-outline .wp-block-button__link {
+.is-style-ultra-fast-editorial-outline .wp-block-button__link {
 	background-color: transparent;
-	color: #0d6e6e;
-	border: 1.5px solid #0d6e6e;
+	color: #0369a1;
+	border: 1.5px solid #0369a1;
 	border-radius: 6px;
 }

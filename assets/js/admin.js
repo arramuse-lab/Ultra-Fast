@@ -1,59 +1,59 @@
 /**
- * xBack WordPress Dashboard Settings UI controller.
+ * Ultra Fast WordPress Dashboard Settings UI controller.
  * Handles 1-click preset sync, live range outputs, wpColorPicker, and wp.media.
  */
 (function ($) {
 	'use strict';
 
 	$(function () {
-		var data = window.xbackAdminData || {};
+		var data = window.ultraFastAdminData || {};
 		var presets = data.presets || {};
 
-		$('.xb-color-picker').wpColorPicker();
+		$('.uf-color-picker').wpColorPicker();
 
 		function syncRangeOutputs() {
-			$('.xb-range-row input[type="range"]').each(function () {
+			$('.uf-range-row input[type="range"]').each(function () {
 				var $input = $(this);
 				var unit = $input.data('unit') || '';
 				$input.siblings('output').text($input.val() + unit);
 			});
 		}
 
-		$('.xb-range-row input[type="range"]').on('input change', syncRangeOutputs);
+		$('.uf-range-row input[type="range"]').on('input change', syncRangeOutputs);
 		syncRangeOutputs();
 
-		$('.xb-preset-radio').on('change', function () {
+		$('.uf-preset-radio').on('change', function () {
 			var slug = $(this).val();
 			var preset = presets[slug];
 
-			$('.xb-preset-tile').removeClass('is-selected');
-			$(this).closest('.xb-preset-tile').addClass('is-selected');
+			$('.uf-preset-tile').removeClass('is-selected');
+			$(this).closest('.uf-preset-tile').addClass('is-selected');
 
 			if (!preset) {
 				return;
 			}
 
-			$('#xb-borderless').prop('checked', Number(preset.borderless) === 1);
-			$('#xb-ambient-glow').prop('checked', Number(preset.ambient_glow) === 1);
-			$('#xb-box-radius').val(preset.box_radius);
-			$('#xb-glass-opacity').val(preset.glass_opacity);
-			$('#xb-glass-blur').val(preset.glass_blur);
+			$('#uf-borderless').prop('checked', Number(preset.borderless) === 1);
+			$('#uf-ambient-glow').prop('checked', Number(preset.ambient_glow) === 1);
+			$('#uf-box-radius').val(preset.box_radius);
+			$('#uf-glass-opacity').val(preset.glass_opacity);
+			$('#uf-glass-blur').val(preset.glass_blur);
 			syncRangeOutputs();
 
 			var colorKeys = ['canvas_bg', 'surface_bg', 'accent', 'accent_hover', 'heading', 'body', 'muted'];
 			colorKeys.forEach(function (key) {
 				if (preset[key]) {
-					$('#xb-color-' + key).wpColorPicker('color', preset[key]);
+					$('#uf-color-' + key).wpColorPicker('color', preset[key]);
 				}
 			});
 		});
 
 		var mediaFrame = null;
-		var $avatarId = $('#xb-avatar-id');
-		var $avatarPreview = $('#xb-avatar-preview');
-		var $avatarClear = $('#xb-avatar-clear');
+		var $avatarId = $('#uf-avatar-id');
+		var $avatarPreview = $('#uf-avatar-preview');
+		var $avatarClear = $('#uf-avatar-clear');
 
-		$('#xb-avatar-select').on('click', function (event) {
+		$('#uf-avatar-select').on('click', function (event) {
 			event.preventDefault();
 			if (mediaFrame) {
 				mediaFrame.open();

@@ -2,7 +2,7 @@
 /**
  * Core theme supports, image sizes, navigation menus, asset loading, and presentational helpers.
  *
- * @package xBack
+ * @package Ultra Fast
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,16 +10,16 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Set content width early so embeds and core galleries size properly.
  */
-function xback_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'xback_content_width', 820 );
+function ultra_fast_content_width() {
+	$GLOBALS['content_width'] = apply_filters( 'ultra_fast_content_width', 820 );
 }
-add_action( 'after_setup_theme', 'xback_content_width', 0 );
+add_action( 'after_setup_theme', 'ultra_fast_content_width', 0 );
 
 /**
  * Register WordPress theme supports, image sizes, and navigation menus.
  */
-function xback_theme_setup() {
-	load_theme_textdomain( 'xback', get_template_directory() . '/languages' );
+function ultra_fast_theme_setup() {
+	load_theme_textdomain( 'ultra-fast', get_template_directory() . '/languages' );
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
@@ -67,64 +67,64 @@ function xback_theme_setup() {
 	add_theme_support(
 		'custom-background',
 		array(
-			'default-color' => 'eef1f5',
+			'default-color' => 'ffffff',
 		)
 	);
 
 	add_editor_style( 'assets/css/editor-style.css' );
 
 	set_post_thumbnail_size( 800, 600, true );
-	add_image_size( 'xback-card', 640, 480, true );
-	add_image_size( 'xback-hero', 1200, 675, true );
-	add_image_size( 'xback-story', 540, 640, true );
-	add_image_size( 'xback-thumb', 160, 160, true );
+	add_image_size( 'ultra-fast-card', 640, 480, true );
+	add_image_size( 'ultra-fast-hero', 1200, 675, true );
+	add_image_size( 'ultra-fast-story', 540, 640, true );
+	add_image_size( 'ultra-fast-thumb', 160, 160, true );
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary Navigation', 'xback' ),
-			'social'  => __( 'Social Links Menu', 'xback' ),
-			'footer'  => __( 'Footer Navigation', 'xback' ),
+			'primary' => __( 'Primary Navigation', 'ultra-fast' ),
+			'social'  => __( 'Social Links Menu', 'ultra-fast' ),
+			'footer'  => __( 'Footer Navigation', 'ultra-fast' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', 'xback_theme_setup' );
+add_action( 'after_setup_theme', 'ultra_fast_theme_setup' );
 
 /**
  * Register primary sidebar widget area.
  */
-function xback_widgets_init() {
+function ultra_fast_widgets_init() {
 	register_sidebar(
 		array(
-			'name'          => __( 'Primary Sidebar', 'xback' ),
+			'name'          => __( 'Primary Sidebar', 'ultra-fast' ),
 			'id'            => 'sidebar-1',
-			'description'   => __( 'Widgets displayed in the left or right sidebar depending on xBack Settings.', 'xback' ),
-			'before_widget' => '<section id="%1$s" class="xb-widget xb-surface %2$s">',
+			'description'   => __( 'Widgets displayed in the left or right sidebar depending on Ultra Fast Settings.', 'ultra-fast' ),
+			'before_widget' => '<section id="%1$s" class="uf-widget uf-surface %2$s">',
 			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="xb-widget-title">',
+			'before_title'  => '<h2 class="uf-widget-title">',
 			'after_title'   => '</h2>',
 		)
 	);
 }
-add_action( 'widgets_init', 'xback_widgets_init' );
+add_action( 'widgets_init', 'ultra_fast_widgets_init' );
 
 /**
  * Enqueue front-end styles and deferred zero-jQuery vanilla JavaScript.
  */
-function xback_enqueue_assets() {
+function ultra_fast_enqueue_assets() {
 	wp_enqueue_style(
-		'xback-theme',
+		'ultra-fast-theme',
 		get_template_directory_uri() . '/assets/css/theme.css',
 		array(),
-		XBACK_VERSION
+		ULTRA_FAST_VERSION
 	);
 
-	wp_add_inline_style( 'xback-theme', xback_build_dynamic_css() );
+	wp_add_inline_style( 'ultra-fast-theme', ultra_fast_build_dynamic_css() );
 
 	wp_enqueue_script(
-		'xback-main',
+		'ultra-fast-main',
 		get_template_directory_uri() . '/assets/js/main.js',
 		array(),
-		XBACK_VERSION,
+		ULTRA_FAST_VERSION,
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',
@@ -135,7 +135,7 @@ function xback_enqueue_assets() {
 		wp_enqueue_script( 'comment-reply' );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'xback_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'ultra_fast_enqueue_assets' );
 
 /**
  * Append layout, preset, border, and ambient mode classes to <body>.
@@ -143,25 +143,25 @@ add_action( 'wp_enqueue_scripts', 'xback_enqueue_assets' );
  * @param array<int, string> $classes Existing body classes.
  * @return array<int, string>
  */
-function xback_body_classes( $classes ) {
-	$opts = xback_get_options();
+function ultra_fast_body_classes( $classes ) {
+	$opts = ultra_fast_get_options();
 
-	$classes[] = 'xb-preset-' . sanitize_html_class( $opts['preset'] );
-	$classes[] = 'xb-sidebar-' . sanitize_html_class( $opts['sidebar_position'] );
+	$classes[] = 'uf-preset-' . sanitize_html_class( $opts['preset'] );
+	$classes[] = 'uf-sidebar-' . sanitize_html_class( $opts['sidebar_position'] );
 
 	if ( ! empty( $opts['borderless'] ) ) {
-		$classes[] = 'xb-borderless';
+		$classes[] = 'uf-borderless';
 	}
 	if ( ! empty( $opts['ambient_glow'] ) ) {
-		$classes[] = 'xb-ambient-on';
+		$classes[] = 'uf-ambient-on';
 	}
-	if ( xback_is_dark_canvas( $opts ) ) {
-		$classes[] = 'xb-dark';
+	if ( ultra_fast_is_dark_canvas( $opts ) ) {
+		$classes[] = 'uf-dark';
 	}
 
 	return $classes;
 }
-add_filter( 'body_class', 'xback_body_classes' );
+add_filter( 'body_class', 'ultra_fast_body_classes' );
 
 /**
  * Return post title with accessible "(Untitled)" fallback for untitled posts.
@@ -169,11 +169,11 @@ add_filter( 'body_class', 'xback_body_classes' );
  * @param int $post_id Optional post ID. Defaults to current post.
  * @return string
  */
-function xback_get_post_title( $post_id = 0 ) {
+function ultra_fast_get_post_title( $post_id = 0 ) {
 	$title = get_the_title( $post_id );
 	$clean = trim( wp_strip_all_tags( (string) $title ) );
 	if ( '' === $clean ) {
-		return __( '(Untitled)', 'xback' );
+		return __( '(Untitled)', 'ultra-fast' );
 	}
 	return $title;
 }
@@ -184,14 +184,14 @@ function xback_get_post_title( $post_id = 0 ) {
  * @param int $post_id Optional post ID.
  * @return string
  */
-function xback_estimate_reading_time( $post_id = 0 ) {
+function ultra_fast_estimate_reading_time( $post_id = 0 ) {
 	$content = get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() );
 	$words   = str_word_count( wp_strip_all_tags( strip_shortcodes( (string) $content ) ) );
 	$minutes = max( 1, (int) ceil( $words / 220 ) );
 
 	return sprintf(
 		/* translators: %d: estimated reading time in minutes */
-		_n( '%d minute read', '%d minutes read', $minutes, 'xback' ),
+		_n( '%d minute read', '%d minutes read', $minutes, 'ultra-fast' ),
 		$minutes
 	);
 }
@@ -202,13 +202,13 @@ function xback_estimate_reading_time( $post_id = 0 ) {
  * @param int $length Default word length.
  * @return int
  */
-function xback_excerpt_length( $length ) {
+function ultra_fast_excerpt_length( $length ) {
 	if ( is_admin() ) {
 		return $length;
 	}
 	return 26;
 }
-add_filter( 'excerpt_length', 'xback_excerpt_length' );
+add_filter( 'excerpt_length', 'ultra_fast_excerpt_length' );
 
 /**
  * Clean ellipsis suffix on auto-generated excerpts.
@@ -216,20 +216,20 @@ add_filter( 'excerpt_length', 'xback_excerpt_length' );
  * @param string $more Default suffix.
  * @return string
  */
-function xback_excerpt_more( $more ) {
+function ultra_fast_excerpt_more( $more ) {
 	if ( is_admin() ) {
 		return $more;
 	}
 	return '&hellip;';
 }
-add_filter( 'excerpt_more', 'xback_excerpt_more' );
+add_filter( 'excerpt_more', 'ultra_fast_excerpt_more' );
 
 /**
  * Return strict wp_kses allowlist for inline decorative SVG icons.
  *
  * @return array<string, array<string, bool>>
  */
-function xback_allowed_svg_tags() {
+function ultra_fast_allowed_svg_tags() {
 	return array(
 		'svg'      => array(
 			'xmlns'           => true,
@@ -295,7 +295,7 @@ function xback_allowed_svg_tags() {
  * @param string $name Icon slug.
  * @return string
  */
-function xback_icon_svg( $name ) {
+function ultra_fast_icon_svg( $name ) {
 	$icons = array(
 		'search'        => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
 		'menu'          => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
@@ -322,7 +322,7 @@ function xback_icon_svg( $name ) {
  * @param string $url Destination URL.
  * @return string
  */
-function xback_detect_social_icon( $url ) {
+function ultra_fast_detect_social_icon( $url ) {
 	$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 	$host = preg_replace( '/^www\./', '', $host );
 
@@ -353,7 +353,7 @@ function xback_detect_social_icon( $url ) {
  *
  * @param string $variant Visual style variant: 'orb', 'outline', or 'pill'.
  */
-function xback_render_social_menu( $variant = 'orb' ) {
+function ultra_fast_render_social_menu( $variant = 'orb' ) {
 	$locations = get_nav_menu_locations();
 	if ( empty( $locations['social'] ) ) {
 		return;
@@ -366,20 +366,20 @@ function xback_render_social_menu( $variant = 'orb' ) {
 
 	$allowed_variants = array( 'orb', 'outline', 'pill' );
 	$clean_variant    = in_array( $variant, $allowed_variants, true ) ? $variant : 'orb';
-	$svg_allowed      = xback_allowed_svg_tags();
+	$svg_allowed      = ultra_fast_allowed_svg_tags();
 
-	echo '<nav class="xb-social-nav xb-social-' . esc_attr( $clean_variant ) . '" aria-label="' . esc_attr__( 'Social Links', 'xback' ) . '"><ul class="xb-social-list">';
+	echo '<nav class="uf-social-nav uf-social-' . esc_attr( $clean_variant ) . '" aria-label="' . esc_attr__( 'Social Links', 'ultra-fast' ) . '"><ul class="uf-social-list">';
 	foreach ( $items as $item ) {
 		$url   = isset( $item->url ) ? (string) $item->url : '';
 		$label = isset( $item->title ) ? (string) $item->title : '';
 		if ( '' === $url ) {
 			continue;
 		}
-		$icon = xback_detect_social_icon( $url );
-		echo '<li><a class="xb-social-link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $label ? $label : ucfirst( $icon ) ) . '">';
-		echo wp_kses( xback_icon_svg( $icon ), $svg_allowed );
+		$icon = ultra_fast_detect_social_icon( $url );
+		echo '<li><a class="uf-social-link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $label ? $label : ucfirst( $icon ) ) . '">';
+		echo wp_kses( ultra_fast_icon_svg( $icon ), $svg_allowed );
 		if ( 'pill' === $clean_variant && '' !== $label ) {
-			echo '<span class="xb-social-label">' . esc_html( $label ) . '</span>';
+			echo '<span class="uf-social-label">' . esc_html( $label ) . '</span>';
 		}
 		echo '</a></li>';
 	}
@@ -389,9 +389,9 @@ function xback_render_social_menu( $variant = 'orb' ) {
 /**
  * Fallback primary navigation menu listing Home and up to 6 published pages.
  */
-function xback_fallback_nav() {
-	echo '<ul class="xb-nav-list">';
-	echo '<li class="menu-item' . ( is_front_page() ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'xback' ) . '</a></li>';
+function ultra_fast_fallback_nav() {
+	echo '<ul class="uf-nav-list">';
+	echo '<li class="menu-item' . ( is_front_page() ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'ultra-fast' ) . '</a></li>';
 
 	$pages = get_pages(
 		array(
@@ -404,7 +404,7 @@ function xback_fallback_nav() {
 	if ( ! empty( $pages ) ) {
 		foreach ( $pages as $page ) {
 			$is_current = is_page( $page->ID );
-			echo '<li class="menu-item' . ( $is_current ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( get_permalink( $page->ID ) ) . '">' . esc_html( xback_get_post_title( $page->ID ) ) . '</a></li>';
+			echo '<li class="menu-item' . ( $is_current ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( get_permalink( $page->ID ) ) . '">' . esc_html( ultra_fast_get_post_title( $page->ID ) ) . '</a></li>';
 		}
 	}
 	echo '</ul>';
@@ -417,8 +417,8 @@ function xback_fallback_nav() {
  * @param int $size      Avatar width & height in pixels.
  * @return string
  */
-function xback_get_author_avatar_html( $author_id, $size = 64 ) {
-	$opts = xback_get_options();
+function ultra_fast_get_author_avatar_html( $author_id, $size = 64 ) {
+	$opts = ultra_fast_get_options();
 	$size = max( 24, absint( $size ) );
 
 	if ( ! empty( $opts['author_bio_avatar_id'] ) ) {
@@ -427,7 +427,7 @@ function xback_get_author_avatar_html( $author_id, $size = 64 ) {
 			array( $size, $size ),
 			false,
 			array(
-				'class'    => 'xb-author-avatar',
+				'class'    => 'uf-author-avatar',
 				'width'    => $size,
 				'height'   => $size,
 				'loading'  => 'lazy',
@@ -447,7 +447,7 @@ function xback_get_author_avatar_html( $author_id, $size = 64 ) {
 			'',
 			get_the_author_meta( 'display_name', $author_id ),
 			array(
-				'class'      => 'xb-author-avatar',
+				'class'      => 'uf-author-avatar',
 				'extra_attr' => 'loading="lazy" decoding="async"',
 			)
 		);
@@ -456,5 +456,5 @@ function xback_get_author_avatar_html( $author_id, $size = 64 ) {
 		}
 	}
 
-	return '<img class="xb-author-avatar" src="' . esc_url( get_template_directory_uri() . '/assets/images/default-avatar.svg' ) . '" alt="' . esc_attr( get_the_author_meta( 'display_name', $author_id ) ) . '" width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" loading="lazy" decoding="async" />';
+	return '<img class="uf-author-avatar" src="' . esc_url( get_template_directory_uri() . '/assets/images/default-avatar.svg' ) . '" alt="' . esc_attr( get_the_author_meta( 'display_name', $author_id ) ) . '" width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" loading="lazy" decoding="async" />';
 }

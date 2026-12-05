@@ -5,7 +5,7 @@
  * Preloads only locally bundled variable WOFF2 fonts and the above-the-fold
  * featured image. Never modifies or removes WordPress core hooks.
  *
- * @package xBack
+ * @package Ultra Fast
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Emit priority-1 <link rel="preload"> hints for self-hosted fonts and LCP image.
  */
-function xback_preload_critical_assets() {
+function ultra_fast_preload_critical_assets() {
 	$fonts_uri = get_template_directory_uri() . '/assets/fonts';
 
 	echo '<link rel="preload" href="' . esc_url( $fonts_uri . '/inter-variable-latin.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
@@ -24,19 +24,19 @@ function xback_preload_critical_assets() {
 	}
 
 	$thumb_id = 0;
-	$size     = 'xback-card';
+	$size     = 'ultra-fast-card';
 
 	if ( is_singular() ) {
 		$post_id = get_queried_object_id();
 		if ( $post_id && has_post_thumbnail( $post_id ) ) {
 			$thumb_id = (int) get_post_thumbnail_id( $post_id );
-			$size     = 'xback-hero';
+			$size     = 'ultra-fast-hero';
 		}
 	} elseif ( is_home() || is_archive() || is_search() ) {
 		global $wp_query;
 		if ( ! empty( $wp_query->posts[0] ) && has_post_thumbnail( $wp_query->posts[0]->ID ) ) {
 			$thumb_id = (int) get_post_thumbnail_id( $wp_query->posts[0]->ID );
-			$size     = 'xback-card';
+			$size     = 'ultra-fast-card';
 		}
 	}
 
@@ -61,4 +61,4 @@ function xback_preload_critical_assets() {
 	}
 	echo '>' . "\n";
 }
-add_action( 'wp_head', 'xback_preload_critical_assets', 1 );
+add_action( 'wp_head', 'ultra_fast_preload_critical_assets', 1 );
