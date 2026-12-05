@@ -1,0 +1,460 @@
+<?php
+/**
+ * Core theme supports, image sizes, navigation menus, asset loading, and presentational helpers.
+ *
+ * @package xBack
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Set content width early so embeds and core galleries size properly.
+ */
+function xback_content_width() {
+	$GLOBALS['content_width'] = apply_filters( 'xback_content_width', 820 );
+}
+add_action( 'after_setup_theme', 'xback_content_width', 0 );
+
+/**
+ * Register WordPress theme supports, image sizes, and navigation menus.
+ */
+function xback_theme_setup() {
+	load_theme_textdomain( 'xback', get_template_directory() . '/languages' );
+
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'woocommerce' );
+
+	add_theme_support(
+		'html5',
+		array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+			'navigation-widgets',
+		)
+	);
+
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 80,
+			'width'       => 240,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
+
+	add_theme_support(
+		'custom-header',
+		array(
+			'width'       => 1440,
+			'height'      => 320,
+			'flex-width'  => true,
+			'flex-height' => true,
+			'header-text' => false,
+		)
+	);
+
+	add_theme_support(
+		'custom-background',
+		array(
+			'default-color' => 'eef1f5',
+		)
+	);
+
+	add_editor_style( 'assets/css/editor-style.css' );
+
+	set_post_thumbnail_size( 800, 600, true );
+	add_image_size( 'xback-card', 640, 480, true );
+	add_image_size( 'xback-hero', 1200, 675, true );
+	add_image_size( 'xback-story', 540, 640, true );
+	add_image_size( 'xback-thumb', 160, 160, true );
+
+	register_nav_menus(
+		array(
+			'primary' => __( 'Primary Navigation', 'xback' ),
+			'social'  => __( 'Social Links Menu', 'xback' ),
+			'footer'  => __( 'Footer Navigation', 'xback' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'xback_theme_setup' );
+
+/**
+ * Register primary sidebar widget area.
+ */
+function xback_widgets_init() {
+	register_sidebar(
+		array(
+			'name'          => __( 'Primary Sidebar', 'xback' ),
+			'id'            => 'sidebar-1',
+			'description'   => __( 'Widgets displayed in the left or right sidebar depending on xBack Settings.', 'xback' ),
+			'before_widget' => '<section id="%1$s" class="xb-widget xb-surface %2$s">',
+			'after_widget'  => '</section>',
+			'before_title'  => '<h2 class="xb-widget-title">',
+			'after_title'   => '</h2>',
+		)
+	);
+}
+add_action( 'widgets_init', 'xback_widgets_init' );
+
+/**
+ * Enqueue front-end styles and deferred zero-jQuery vanilla JavaScript.
+ */
+function xback_enqueue_assets() {
+	wp_enqueue_style(
+		'xback-theme',
+		get_template_directory_uri() . '/assets/css/theme.css',
+		array(),
+		XBACK_VERSION
+	);
+
+	wp_add_inline_style( 'xback-theme', xback_build_dynamic_css() );
+
+	wp_enqueue_script(
+		'xback-main',
+		get_template_directory_uri() . '/assets/js/main.js',
+		array(),
+		XBACK_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'xback_enqueue_assets' );
+
+/**
+ * Append layout, preset, border, and ambient mode classes to <body>.
+ *
+ * @param array<int, string> $classes Existing body classes.
+ * @return array<int, string>
+ */
+function xback_body_classes( $classes ) {
+	$opts = xback_get_options();
+
+	$classes[] = 'xb-preset-' . sanitize_html_class( $opts['preset'] );
+	$classes[] = 'xb-sidebar-' . sanitize_html_class( $opts['sidebar_position'] );
+
+	if ( ! empty( $opts['borderless'] ) ) {
+		$classes[] = 'xb-borderless';
+	}
+	if ( ! empty( $opts['ambient_glow'] ) ) {
+		$classes[] = 'xb-ambient-on';
+	}
+	if ( xback_is_dark_canvas( $opts ) ) {
+		$classes[] = 'xb-dark';
+	}
+
+	return $classes;
+}
+add_filter( 'body_class', 'xback_body_classes' );
+
+/**
+ * Return post title with accessible "(Untitled)" fallback for untitled posts.
+ *
+ * @param int $post_id Optional post ID. Defaults to current post.
+ * @return string
+ */
+function xback_get_post_title( $post_id = 0 ) {
+	$title = get_the_title( $post_id );
+	$clean = trim( wp_strip_all_tags( (string) $title ) );
+	if ( '' === $clean ) {
+		return __( '(Untitled)', 'xback' );
+	}
+	return $title;
+}
+
+/**
+ * Estimate reading time in minutes for a post.
+ *
+ * @param int $post_id Optional post ID.
+ * @return string
+ */
+function xback_estimate_reading_time( $post_id = 0 ) {
+	$content = get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() );
+	$words   = str_word_count( wp_strip_all_tags( strip_shortcodes( (string) $content ) ) );
+	$minutes = max( 1, (int) ceil( $words / 220 ) );
+
+	return sprintf(
+		/* translators: %d: estimated reading time in minutes */
+		_n( '%d minute read', '%d minutes read', $minutes, 'xback' ),
+		$minutes
+	);
+}
+
+/**
+ * Adjust excerpt length for clean visual balance in post cards.
+ *
+ * @param int $length Default word length.
+ * @return int
+ */
+function xback_excerpt_length( $length ) {
+	if ( is_admin() ) {
+		return $length;
+	}
+	return 26;
+}
+add_filter( 'excerpt_length', 'xback_excerpt_length' );
+
+/**
+ * Clean ellipsis suffix on auto-generated excerpts.
+ *
+ * @param string $more Default suffix.
+ * @return string
+ */
+function xback_excerpt_more( $more ) {
+	if ( is_admin() ) {
+		return $more;
+	}
+	return '&hellip;';
+}
+add_filter( 'excerpt_more', 'xback_excerpt_more' );
+
+/**
+ * Return strict wp_kses allowlist for inline decorative SVG icons.
+ *
+ * @return array<string, array<string, bool>>
+ */
+function xback_allowed_svg_tags() {
+	return array(
+		'svg'      => array(
+			'xmlns'           => true,
+			'viewbox'         => true,
+			'width'           => true,
+			'height'          => true,
+			'fill'            => true,
+			'stroke'          => true,
+			'stroke-width'    => true,
+			'stroke-linecap'  => true,
+			'stroke-linejoin' => true,
+			'aria-hidden'     => true,
+			'focusable'       => true,
+			'class'           => true,
+		),
+		'path'     => array(
+			'd'               => true,
+			'fill'            => true,
+			'stroke'          => true,
+			'stroke-width'    => true,
+			'stroke-linecap'  => true,
+			'stroke-linejoin' => true,
+		),
+		'circle'   => array(
+			'cx'           => true,
+			'cy'           => true,
+			'r'            => true,
+			'fill'         => true,
+			'stroke'       => true,
+			'stroke-width' => true,
+		),
+		'line'     => array(
+			'x1'           => true,
+			'y1'           => true,
+			'x2'           => true,
+			'y2'           => true,
+			'stroke'       => true,
+			'stroke-width' => true,
+		),
+		'rect'     => array(
+			'x'            => true,
+			'y'            => true,
+			'width'        => true,
+			'height'       => true,
+			'rx'           => true,
+			'ry'           => true,
+			'fill'         => true,
+			'stroke'       => true,
+			'stroke-width' => true,
+		),
+		'polyline' => array(
+			'points'       => true,
+			'fill'         => true,
+			'stroke'       => true,
+			'stroke-width' => true,
+		),
+	);
+}
+
+/**
+ * Return original GPLv2+ inline SVG icon markup by name.
+ *
+ * @param string $name Icon slug.
+ * @return string
+ */
+function xback_icon_svg( $name ) {
+	$icons = array(
+		'search'        => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+		'menu'          => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+		'close'         => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+		'chevron-right' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg>',
+		'arrow-left'    => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+		'arrow-right'   => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+		'github'        => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.5 1.4-4.5-2.3-6.3-2.9m12.6 5.8v-3.5a3 3 0 0 0-.9-2.4c3-.3 6.1-1.5 6.1-6.6a5.1 5.1 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.7 12.7 0 0 0-6.7 0C6 2.3 4.9 2.7 4.9 2.7a4.7 4.7 0 0 0-.1 3.5 5.1 5.1 0 0 0-1.4 3.6c0 5.1 3.1 6.3 6.1 6.6a3 3 0 0 0-.9 2.4v3.5"/></svg>',
+		'x'             => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20"/></svg>',
+		'linkedin'      => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><path d="M12 16v-5m0 2a2 2 0 0 1 4 0v3"/></svg>',
+		'youtube'       => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>',
+		'instagram'     => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>',
+		'facebook'      => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>',
+		'pinterest'     => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 19l2-7m-1.5 1.5a3.5 3.5 0 1 1 4.2-5.4c1.2 1.1 1 3.3-.2 4.6a2.5 2.5 0 0 1-3.3.5"/></svg>',
+		'link'          => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>',
+	);
+
+	return isset( $icons[ $name ] ) ? $icons[ $name ] : $icons['link'];
+}
+
+/**
+ * Infer a social icon slug from a menu item URL host.
+ *
+ * @param string $url Destination URL.
+ * @return string
+ */
+function xback_detect_social_icon( $url ) {
+	$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+	$host = preg_replace( '/^www\./', '', $host );
+
+	$map = array(
+		'github.com'    => 'github',
+		'x.com'         => 'x',
+		'twitter.com'   => 'x',
+		'linkedin.com'  => 'linkedin',
+		'youtube.com'   => 'youtube',
+		'youtu.be'      => 'youtube',
+		'instagram.com' => 'instagram',
+		'facebook.com'  => 'facebook',
+		'fb.com'        => 'facebook',
+		'pinterest.com' => 'pinterest',
+	);
+
+	foreach ( $map as $domain => $icon ) {
+		if ( $host === $domain || substr( $host, -strlen( '.' . $domain ) ) === '.' . $domain ) {
+			return $icon;
+		}
+	}
+
+	return 'link';
+}
+
+/**
+ * Render the native WordPress Social Links Menu with auto-detected SVG icons.
+ *
+ * @param string $variant Visual style variant: 'orb', 'outline', or 'pill'.
+ */
+function xback_render_social_menu( $variant = 'orb' ) {
+	$locations = get_nav_menu_locations();
+	if ( empty( $locations['social'] ) ) {
+		return;
+	}
+
+	$items = wp_get_nav_menu_items( $locations['social'] );
+	if ( empty( $items ) || is_wp_error( $items ) ) {
+		return;
+	}
+
+	$allowed_variants = array( 'orb', 'outline', 'pill' );
+	$clean_variant    = in_array( $variant, $allowed_variants, true ) ? $variant : 'orb';
+	$svg_allowed      = xback_allowed_svg_tags();
+
+	echo '<nav class="xb-social-nav xb-social-' . esc_attr( $clean_variant ) . '" aria-label="' . esc_attr__( 'Social Links', 'xback' ) . '"><ul class="xb-social-list">';
+	foreach ( $items as $item ) {
+		$url   = isset( $item->url ) ? (string) $item->url : '';
+		$label = isset( $item->title ) ? (string) $item->title : '';
+		if ( '' === $url ) {
+			continue;
+		}
+		$icon = xback_detect_social_icon( $url );
+		echo '<li><a class="xb-social-link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $label ? $label : ucfirst( $icon ) ) . '">';
+		echo wp_kses( xback_icon_svg( $icon ), $svg_allowed );
+		if ( 'pill' === $clean_variant && '' !== $label ) {
+			echo '<span class="xb-social-label">' . esc_html( $label ) . '</span>';
+		}
+		echo '</a></li>';
+	}
+	echo '</ul></nav>';
+}
+
+/**
+ * Fallback primary navigation menu listing Home and up to 6 published pages.
+ */
+function xback_fallback_nav() {
+	echo '<ul class="xb-nav-list">';
+	echo '<li class="menu-item' . ( is_front_page() ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'xback' ) . '</a></li>';
+
+	$pages = get_pages(
+		array(
+			'number'      => 6,
+			'sort_column' => 'menu_order,post_title',
+			'parent'      => 0,
+		)
+	);
+
+	if ( ! empty( $pages ) ) {
+		foreach ( $pages as $page ) {
+			$is_current = is_page( $page->ID );
+			echo '<li class="menu-item' . ( $is_current ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( get_permalink( $page->ID ) ) . '">' . esc_html( xback_get_post_title( $page->ID ) ) . '</a></li>';
+		}
+	}
+	echo '</ul>';
+}
+
+/**
+ * Return an explicit-dimension author avatar image or local GPLv2+ SVG fallback.
+ *
+ * @param int $author_id Author user ID.
+ * @param int $size      Avatar width & height in pixels.
+ * @return string
+ */
+function xback_get_author_avatar_html( $author_id, $size = 64 ) {
+	$opts = xback_get_options();
+	$size = max( 24, absint( $size ) );
+
+	if ( ! empty( $opts['author_bio_avatar_id'] ) ) {
+		$custom_img = wp_get_attachment_image(
+			(int) $opts['author_bio_avatar_id'],
+			array( $size, $size ),
+			false,
+			array(
+				'class'    => 'xb-author-avatar',
+				'width'    => $size,
+				'height'   => $size,
+				'loading'  => 'lazy',
+				'decoding' => 'async',
+				'alt'      => get_the_author_meta( 'display_name', $author_id ),
+			)
+		);
+		if ( $custom_img ) {
+			return $custom_img;
+		}
+	}
+
+	if ( get_option( 'show_avatars' ) ) {
+		$avatar = get_avatar(
+			$author_id,
+			$size,
+			'',
+			get_the_author_meta( 'display_name', $author_id ),
+			array(
+				'class'      => 'xb-author-avatar',
+				'extra_attr' => 'loading="lazy" decoding="async"',
+			)
+		);
+		if ( $avatar ) {
+			return $avatar;
+		}
+	}
+
+	return '<img class="xb-author-avatar" src="' . esc_url( get_template_directory_uri() . '/assets/images/default-avatar.svg' ) . '" alt="' . esc_attr( get_the_author_meta( 'display_name', $author_id ) ) . '" width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" loading="lazy" decoding="async" />';
+}
