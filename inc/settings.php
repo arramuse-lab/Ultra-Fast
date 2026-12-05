@@ -115,10 +115,26 @@ function ultra_fast_get_defaults() {
 		'show_breadcrumbs'     => 1,
 		'show_more_stories'    => 1,
 		'show_author_box'      => 1,
+		'show_contact_widget'  => 1,
 		'author_bio_avatar_id' => 0,
 		'cta_label'            => '',
 		'cta_url'              => '',
 		'footer_tagline'       => '',
+		'contact_email'        => '',
+		'contact_phone'        => '',
+		'contact_whatsapp'     => '',
+		'contact_address'      => '',
+		'contact_page_url'     => '',
+		'contact_btn_label'    => '',
+		'social_style'         => 'orb',
+		'social_instagram'     => '',
+		'social_x'             => '',
+		'social_youtube'       => '',
+		'social_tiktok'        => '',
+		'social_facebook'      => '',
+		'social_linkedin'      => '',
+		'social_telegram'      => '',
+		'social_github'        => '',
 	);
 }
 
@@ -222,6 +238,7 @@ function ultra_fast_sanitize_options( $input ) {
 	$output['show_breadcrumbs']     = ! empty( $input['show_breadcrumbs'] ) ? 1 : 0;
 	$output['show_more_stories']    = ! empty( $input['show_more_stories'] ) ? 1 : 0;
 	$output['show_author_box']      = ! empty( $input['show_author_box'] ) ? 1 : 0;
+	$output['show_contact_widget']  = ! empty( $input['show_contact_widget'] ) ? 1 : 0;
 
 	$output['box_radius']    = isset( $input['box_radius'] ) ? max( 0, min( 24, (int) $input['box_radius'] ) ) : $defaults['box_radius'];
 	$output['glass_opacity'] = isset( $input['glass_opacity'] ) ? max( 5, min( 100, (int) $input['glass_opacity'] ) ) : $defaults['glass_opacity'];
@@ -245,6 +262,31 @@ function ultra_fast_sanitize_options( $input ) {
 		$output['cta_url'] = $anchor ? '#' . $anchor : '';
 	} else {
 		$output['cta_url'] = esc_url_raw( $raw_cta_url );
+	}
+
+	$output['contact_email']     = isset( $input['contact_email'] ) ? sanitize_email( wp_unslash( $input['contact_email'] ) ) : '';
+	$output['contact_phone']     = isset( $input['contact_phone'] ) ? sanitize_text_field( wp_unslash( $input['contact_phone'] ) ) : '';
+	$output['contact_whatsapp']  = isset( $input['contact_whatsapp'] ) ? sanitize_text_field( wp_unslash( $input['contact_whatsapp'] ) ) : '';
+	$output['contact_address']   = isset( $input['contact_address'] ) ? sanitize_text_field( wp_unslash( $input['contact_address'] ) ) : '';
+	$output['contact_btn_label'] = isset( $input['contact_btn_label'] ) ? sanitize_text_field( wp_unslash( $input['contact_btn_label'] ) ) : '';
+
+	$raw_contact_url = isset( $input['contact_page_url'] ) ? trim( (string) wp_unslash( $input['contact_page_url'] ) ) : '';
+	if ( '' === $raw_contact_url ) {
+		$output['contact_page_url'] = '';
+	} elseif ( 0 === strpos( $raw_contact_url, '#' ) ) {
+		$anchor                     = preg_replace( '/[^a-zA-Z0-9_-]/', '', substr( $raw_contact_url, 1 ) );
+		$output['contact_page_url'] = $anchor ? '#' . $anchor : '';
+	} else {
+		$output['contact_page_url'] = esc_url_raw( $raw_contact_url );
+	}
+
+	$allowed_social_styles  = array( 'orb', 'outline', 'pill' );
+	$social_style           = isset( $input['social_style'] ) ? sanitize_key( $input['social_style'] ) : $defaults['social_style'];
+	$output['social_style'] = in_array( $social_style, $allowed_social_styles, true ) ? $social_style : $defaults['social_style'];
+
+	$social_keys = array( 'social_instagram', 'social_x', 'social_youtube', 'social_tiktok', 'social_facebook', 'social_linkedin', 'social_telegram', 'social_github' );
+	foreach ( $social_keys as $skey ) {
+		$output[ $skey ] = isset( $input[ $skey ] ) ? esc_url_raw( trim( (string) wp_unslash( $input[ $skey ] ) ) ) : '';
 	}
 
 	return $output;
@@ -546,9 +588,87 @@ function ultra_fast_render_settings_page() {
 								<button type="button" class="button" id="uf-avatar-select"><?php esc_html_e( 'Choose Image', 'ultra-fast' ); ?></button>
 								<button type="button" class="button" id="uf-avatar-clear" <?php disabled( empty( $ultra_fast_opts['author_bio_avatar_id'] ) ); ?>><?php esc_html_e( 'Reset Default', 'ultra-fast' ); ?></button>
 							</div>
-							<p class="description"><?php esc_html_e( 'Social icons are managed natively under Appearance -> Menus -> Social Links Menu.', 'ultra-fast' ); ?></p>
+							<p class="description"><?php esc_html_e( 'You can also assign a native menu under Appearance -> Menus -> Social Links Menu.', 'ultra-fast' ); ?></p>
 						</td>
 					</tr>
+				</table>
+			</section>
+
+			<section class="uf-admin-card" aria-labelledby="uf-section-contact-social">
+				<h2 id="uf-section-contact-social"><?php esc_html_e( 'Contact & Social Media Icons', 'ultra-fast' ); ?></h2>
+				<p class="description"><?php esc_html_e( 'Add optional editorial contact channels and social media profile icons for the footer and sidebar. Native Appearance -> Menus -> Social Links Menu overrides the direct profile URLs automatically when assigned.', 'ultra-fast' ); ?></p>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Sidebar Contact Card', 'ultra-fast' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="ultra_fast_options[show_contact_widget]" value="1" <?php checked( ! empty( $ultra_fast_opts['show_contact_widget'] ) ); ?> />
+								<?php esc_html_e( 'Display a frosted glass Contact & Follow card in the sidebar when contact or social fields are set', 'ultra-fast' ); ?>
+							</label>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="uf-contact-email"><?php esc_html_e( 'Contact Email', 'ultra-fast' ); ?></label></th>
+						<td><input type="email" id="uf-contact-email" name="ultra_fast_options[contact_email]" value="<?php echo esc_attr( $ultra_fast_opts['contact_email'] ); ?>" class="regular-text" placeholder="editorial@example.com" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="uf-contact-phone"><?php esc_html_e( 'Phone Number', 'ultra-fast' ); ?></label></th>
+						<td><input type="text" id="uf-contact-phone" name="ultra_fast_options[contact_phone]" value="<?php echo esc_attr( $ultra_fast_opts['contact_phone'] ); ?>" class="regular-text" placeholder="+62 812-3456-7890" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="uf-contact-whatsapp"><?php esc_html_e( 'WhatsApp Number or Link', 'ultra-fast' ); ?></label></th>
+						<td><input type="text" id="uf-contact-whatsapp" name="ultra_fast_options[contact_whatsapp]" value="<?php echo esc_attr( $ultra_fast_opts['contact_whatsapp'] ); ?>" class="regular-text" placeholder="+6281234567890 or https://wa.me/..." /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="uf-contact-address"><?php esc_html_e( 'Location / Newsroom Address', 'ultra-fast' ); ?></label></th>
+						<td><input type="text" id="uf-contact-address" name="ultra_fast_options[contact_address]" value="<?php echo esc_attr( $ultra_fast_opts['contact_address'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'Jakarta, Indonesia', 'ultra-fast' ); ?>" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="uf-contact-page-url"><?php esc_html_e( 'Contact Page Button', 'ultra-fast' ); ?></label></th>
+						<td>
+							<div class="uf-inline-fields">
+								<input type="text" id="uf-contact-btn-label" name="ultra_fast_options[contact_btn_label]" value="<?php echo esc_attr( $ultra_fast_opts['contact_btn_label'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'Contact Us', 'ultra-fast' ); ?>" aria-label="<?php esc_attr_e( 'Contact Button Label', 'ultra-fast' ); ?>" />
+								<input type="text" id="uf-contact-page-url" name="ultra_fast_options[contact_page_url]" value="<?php echo esc_attr( $ultra_fast_opts['contact_page_url'] ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'https://example.com/contact or #contact', 'ultra-fast' ); ?>" />
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="uf-social-style"><?php esc_html_e( 'Social Icon Style', 'ultra-fast' ); ?></label></th>
+						<td>
+							<select id="uf-social-style" name="ultra_fast_options[social_style]">
+								<option value="orb" <?php selected( $ultra_fast_opts['social_style'], 'orb' ); ?>><?php esc_html_e( 'Glass Orbs (Circular Icons)', 'ultra-fast' ); ?></option>
+								<option value="outline" <?php selected( $ultra_fast_opts['social_style'], 'outline' ); ?>><?php esc_html_e( 'Rounded Glass Squares', 'ultra-fast' ); ?></option>
+								<option value="pill" <?php selected( $ultra_fast_opts['social_style'], 'pill' ); ?>><?php esc_html_e( 'Icon + Label Pills', 'ultra-fast' ); ?></option>
+							</select>
+						</td>
+					</tr>
+					<?php
+					$ultra_fast_social_fields = array(
+						'social_instagram' => array( __( 'Instagram URL', 'ultra-fast' ), 'https://instagram.com/username' ),
+						'social_x'         => array( __( 'X (Twitter) URL', 'ultra-fast' ), 'https://x.com/username' ),
+						'social_youtube'   => array( __( 'YouTube URL', 'ultra-fast' ), 'https://youtube.com/@channel' ),
+						'social_tiktok'    => array( __( 'TikTok URL', 'ultra-fast' ), 'https://tiktok.com/@username' ),
+						'social_facebook'  => array( __( 'Facebook URL', 'ultra-fast' ), 'https://facebook.com/page' ),
+						'social_linkedin'  => array( __( 'LinkedIn URL', 'ultra-fast' ), 'https://linkedin.com/company/name' ),
+						'social_telegram'  => array( __( 'Telegram URL', 'ultra-fast' ), 'https://t.me/channel' ),
+						'social_github'    => array( __( 'GitHub URL', 'ultra-fast' ), 'https://github.com/username' ),
+					);
+					foreach ( $ultra_fast_social_fields as $ultra_fast_skey => $ultra_fast_smeta ) :
+						?>
+						<tr>
+							<th scope="row"><label for="uf-<?php echo esc_attr( $ultra_fast_skey ); ?>"><?php echo esc_html( $ultra_fast_smeta[0] ); ?></label></th>
+							<td>
+								<input
+									type="url"
+									id="uf-<?php echo esc_attr( $ultra_fast_skey ); ?>"
+									name="ultra_fast_options[<?php echo esc_attr( $ultra_fast_skey ); ?>]"
+									value="<?php echo esc_attr( $ultra_fast_opts[ $ultra_fast_skey ] ); ?>"
+									class="regular-text"
+									placeholder="<?php echo esc_attr( $ultra_fast_smeta[1] ); ?>"
+								/>
+							</td>
+						</tr>
+					<?php endforeach; ?>
 				</table>
 			</section>
 

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ultra Fast 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/Ultra-Fast/issues\n"
-"POT-Creation-Date: 2026-12-05 06:52+0000\n"
+"POT-Creation-Date: 2026-12-05 07:06+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -57,17 +57,25 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
-#: footer.php:31 inc/setup.php:86
+#: footer.php:47
+msgid "Contact"
+msgstr ""
+
+#: footer.php:54
+msgid "Follow Us"
+msgstr ""
+
+#: footer.php:59 inc/setup.php:86
 msgid "Footer Navigation"
 msgstr ""
 
 #. translators: 1: current year, 2: site name
-#: footer.php:52
+#: footer.php:80
 msgid "&copy; %1$s %2$s."
 msgstr ""
 
 #. translators: %s: theme link
-#: footer.php:62
+#: footer.php:90
 msgid "Powered by %s."
 msgstr ""
 
@@ -161,6 +169,10 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
+#: sidebar.php:103
+msgid "Contact &amp; Follow"
+msgstr ""
+
 #. translators: %s: post author link
 #: single.php:44
 msgid "By %s"
@@ -203,7 +215,7 @@ msgstr ""
 msgid "Open Ultra Fast Settings"
 msgstr ""
 
-#: inc/admin-notice.php:153 inc/settings.php:587
+#: inc/admin-notice.php:153 inc/settings.php:707
 msgid "Activate Ultra Fast Companion"
 msgstr ""
 
@@ -271,7 +283,7 @@ msgstr ""
 msgid "Two-column feature statement paired with a styled editorial quote."
 msgstr ""
 
-#: inc/breadcrumbs.php:27 inc/setup.php:394
+#: inc/breadcrumbs.php:27 inc/setup.php:552
 msgid "Home"
 msgstr ""
 
@@ -316,221 +328,321 @@ msgstr ""
 msgid "Smoked dark obsidian glass with high-contrast slate typography and coastal sky highlights."
 msgstr ""
 
-#: inc/settings.php:274 inc/settings.php:275
+#: inc/settings.php:316 inc/settings.php:317
 msgid "Ultra Fast Settings"
 msgstr ""
 
-#: inc/settings.php:316
+#: inc/settings.php:358
 msgid "Select Default Author Avatar"
 msgstr ""
 
-#: inc/settings.php:317
+#: inc/settings.php:359
 msgid "Use This Image"
 msgstr ""
 
-#: inc/settings.php:341
+#: inc/settings.php:383
 msgid "Ultra Fast Theme Settings"
 msgstr ""
 
-#: inc/settings.php:343
+#: inc/settings.php:385
 msgid "Configure design presets, sidebar layout, glass surface tokens, and accessible color variables."
 msgstr ""
 
 #. translators: %s: theme version number
-#: inc/settings.php:349
+#: inc/settings.php:391
 msgid "Version %s"
 msgstr ""
 
-#: inc/settings.php:360
+#: inc/settings.php:402
 msgid "1-Click Design Presets"
 msgstr ""
 
-#: inc/settings.php:361
+#: inc/settings.php:403
 msgid "Choosing a preset updates surface opacity, blur, radius, border mode, and all 7 WCAG AA color tokens automatically."
 msgstr ""
 
-#: inc/settings.php:388
+#: inc/settings.php:430
 msgid "Layout & Surface Geometry"
 msgstr ""
 
-#: inc/settings.php:392
+#: inc/settings.php:434
 msgid "Sidebar Position"
 msgstr ""
 
-#: inc/settings.php:396
+#: inc/settings.php:438
 msgid "Right Sidebar (Default)"
 msgstr ""
 
-#: inc/settings.php:397
+#: inc/settings.php:439
 msgid "Left Sidebar"
 msgstr ""
 
-#: inc/settings.php:398
+#: inc/settings.php:440
 msgid "No Sidebar (Centered Single Column)"
 msgstr ""
 
-#: inc/settings.php:403
+#: inc/settings.php:445
 msgid "Card Border Mode"
 msgstr ""
 
-#: inc/settings.php:407
+#: inc/settings.php:449
 msgid "Enable Non-Border surface mode (keeps form fields crisply defined)"
 msgstr ""
 
-#: inc/settings.php:412
+#: inc/settings.php:454
 msgid "Ambient Lighting"
 msgstr ""
 
-#: inc/settings.php:416
+#: inc/settings.php:458
 msgid "Enable smooth radial ambient wash behind translucent surfaces"
 msgstr ""
 
-#: inc/settings.php:422
+#: inc/settings.php:464
 msgid "Corner Radius"
 msgstr ""
 
-#: inc/settings.php:433
+#: inc/settings.php:475
 msgid "Surface Opacity"
 msgstr ""
 
-#: inc/settings.php:444
+#: inc/settings.php:486
 msgid "Backdrop Blur"
 msgstr ""
 
-#: inc/settings.php:457
+#: inc/settings.php:499
 msgid "Color Tokens (WCAG AA)"
 msgstr ""
 
-#: inc/settings.php:461
+#: inc/settings.php:503
 msgid "Canvas Background"
 msgstr ""
 
-#: inc/settings.php:462
+#: inc/settings.php:504
 msgid "Surface / Glass Tint"
 msgstr ""
 
-#: inc/settings.php:463
+#: inc/settings.php:505
 msgid "Accent Color"
 msgstr ""
 
-#: inc/settings.php:464
+#: inc/settings.php:506
 msgid "Accent Hover"
 msgstr ""
 
-#: inc/settings.php:465
+#: inc/settings.php:507
 msgid "Heading Ink"
 msgstr ""
 
-#: inc/settings.php:466
+#: inc/settings.php:508
 msgid "Body Text Ink"
 msgstr ""
 
-#: inc/settings.php:467
+#: inc/settings.php:509
 msgid "Muted Metadata Ink"
 msgstr ""
 
-#: inc/settings.php:492
+#: inc/settings.php:534
 msgid "Editorial Elements & Navigation"
 msgstr ""
 
-#: inc/settings.php:495
+#: inc/settings.php:537
 msgid "Template Toggles"
 msgstr ""
 
-#: inc/settings.php:499
+#: inc/settings.php:541
 msgid "Display animated Featured Articles slideshow on the homepage"
 msgstr ""
 
-#: inc/settings.php:503
+#: inc/settings.php:545
 msgid "Display semantic breadcrumb navigation on interior views"
 msgstr ""
 
-#: inc/settings.php:507
+#: inc/settings.php:549
 msgid "Display author biography card below single articles"
 msgstr ""
 
-#: inc/settings.php:511
+#: inc/settings.php:553
 msgid "Display \"More Stories\" showcase band above the footer on single posts"
 msgstr ""
 
-#: inc/settings.php:517
+#: inc/settings.php:559
 msgid "Header Action Button"
 msgstr ""
 
-#: inc/settings.php:521
+#: inc/settings.php:563
 msgid "Optional button label (e.g., Subscribe)"
 msgstr ""
 
-#: inc/settings.php:522
+#: inc/settings.php:564
 msgid "URL or #anchor"
 msgstr ""
 
-#: inc/settings.php:522
+#: inc/settings.php:564
 msgid "Header Action Button URL"
 msgstr ""
 
-#: inc/settings.php:528
+#: inc/settings.php:570
 msgid "Footer Tagline"
 msgstr ""
 
-#: inc/settings.php:531
+#: inc/settings.php:573
 msgid "Optional short publication note shown in the footer."
 msgstr ""
 
-#: inc/settings.php:535
+#: inc/settings.php:577
 msgid "Fallback Author Avatar"
 msgstr ""
 
-#: inc/settings.php:546
+#: inc/settings.php:588
 msgid "Choose Image"
 msgstr ""
 
-#: inc/settings.php:547
+#: inc/settings.php:589
 msgid "Reset Default"
 msgstr ""
 
-#: inc/settings.php:549
-msgid "Social icons are managed natively under Appearance -> Menus -> Social Links Menu."
+#: inc/settings.php:591
+msgid "You can also assign a native menu under Appearance -> Menus -> Social Links Menu."
 msgstr ""
 
-#: inc/settings.php:557
+#: inc/settings.php:598
+msgid "Contact & Social Media Icons"
+msgstr ""
+
+#: inc/settings.php:599
+msgid "Add optional editorial contact channels and social media profile icons for the footer and sidebar. Native Appearance -> Menus -> Social Links Menu overrides the direct profile URLs automatically when assigned."
+msgstr ""
+
+#: inc/settings.php:602
+msgid "Sidebar Contact Card"
+msgstr ""
+
+#: inc/settings.php:606
+msgid "Display a frosted glass Contact & Follow card in the sidebar when contact or social fields are set"
+msgstr ""
+
+#: inc/settings.php:611
+msgid "Contact Email"
+msgstr ""
+
+#: inc/settings.php:615
+msgid "Phone Number"
+msgstr ""
+
+#: inc/settings.php:619
+msgid "WhatsApp Number or Link"
+msgstr ""
+
+#: inc/settings.php:623
+msgid "Location / Newsroom Address"
+msgstr ""
+
+#: inc/settings.php:624
+msgid "Jakarta, Indonesia"
+msgstr ""
+
+#: inc/settings.php:627
+msgid "Contact Page Button"
+msgstr ""
+
+#: inc/settings.php:630 inc/setup.php:542
+msgid "Contact Us"
+msgstr ""
+
+#: inc/settings.php:630
+msgid "Contact Button Label"
+msgstr ""
+
+#: inc/settings.php:631
+msgid "https://example.com/contact or #contact"
+msgstr ""
+
+#: inc/settings.php:636
+msgid "Social Icon Style"
+msgstr ""
+
+#: inc/settings.php:639
+msgid "Glass Orbs (Circular Icons)"
+msgstr ""
+
+#: inc/settings.php:640
+msgid "Rounded Glass Squares"
+msgstr ""
+
+#: inc/settings.php:641
+msgid "Icon + Label Pills"
+msgstr ""
+
+#: inc/settings.php:647
+msgid "Instagram URL"
+msgstr ""
+
+#: inc/settings.php:648
+msgid "X (Twitter) URL"
+msgstr ""
+
+#: inc/settings.php:649
+msgid "YouTube URL"
+msgstr ""
+
+#: inc/settings.php:650
+msgid "TikTok URL"
+msgstr ""
+
+#: inc/settings.php:651
+msgid "Facebook URL"
+msgstr ""
+
+#: inc/settings.php:652
+msgid "LinkedIn URL"
+msgstr ""
+
+#: inc/settings.php:653
+msgid "Telegram URL"
+msgstr ""
+
+#: inc/settings.php:654
+msgid "GitHub URL"
+msgstr ""
+
+#: inc/settings.php:677
 msgid "SEO & Structured Data Integration"
 msgstr ""
 
-#: inc/settings.php:559
+#: inc/settings.php:679
 msgid "Ultra Fast Companion Active"
 msgstr ""
 
-#: inc/settings.php:561
+#: inc/settings.php:681
 msgid "Technical SEO, Schema.org @graph JSON-LD, and /llms.txt are managed via Settings -> Ultra Fast Companion."
 msgstr ""
 
-#: inc/settings.php:564
+#: inc/settings.php:684
 msgid "Open Companion Settings"
 msgstr ""
 
 #. translators: %s: detected SEO plugin name
-#: inc/settings.php:570
+#: inc/settings.php:690
 msgid "SEO Plugin Active: %s"
 msgstr ""
 
-#: inc/settings.php:573
+#: inc/settings.php:693
 msgid "Ultra Fast stays strictly presentational so your SEO plugin manages metadata and structured data cleanly without conflicts."
 msgstr ""
 
-#: inc/settings.php:575
+#: inc/settings.php:695
 msgid "Theme-Only Presentational Mode"
 msgstr ""
 
-#: inc/settings.php:577
+#: inc/settings.php:697
 msgid "Following WordPress.org best practices, Ultra Fast keeps SEO metadata out of the theme. Activate the optional Ultra Fast Companion plugin or browse compatible SEO plugins from the WordPress.org directory."
 msgstr ""
 
-#: inc/settings.php:589
+#: inc/settings.php:709
 msgid "Browse SEO Plugins on WordPress.org"
 msgstr ""
 
-#: inc/settings.php:595
+#: inc/settings.php:715
 msgid "Save Ultra Fast Settings"
 msgstr ""
 
@@ -557,8 +669,12 @@ msgid_plural "%d minutes read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/setup.php:371
+#: inc/setup.php:446
 msgid "Social Links"
+msgstr ""
+
+#: inc/setup.php:527
+msgid "WhatsApp"
 msgstr ""
 
 #: template-parts/breadcrumbs.php:22

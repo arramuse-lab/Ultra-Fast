@@ -94,4 +94,19 @@ if ( 'none' === $ultra_fast_opts['sidebar_position'] ) {
 			</section>
 		<?php endif; ?>
 	<?php endif; ?>
+
+	<?php
+	$ultra_fast_sidebar_socials = ultra_fast_get_social_links();
+	if ( ! empty( $ultra_fast_opts['show_contact_widget'] ) && ( ultra_fast_has_contact_info() || ! empty( $ultra_fast_sidebar_socials ) ) ) :
+		?>
+		<section class="uf-widget uf-surface uf-sidebar-contact">
+			<h2 class="uf-widget-title"><?php esc_html_e( 'Contact &amp; Follow', 'ultra-fast' ); ?></h2>
+			<?php ultra_fast_render_contact_details( true ); ?>
+			<?php if ( ! empty( $ultra_fast_sidebar_socials ) ) : ?>
+				<div class="uf-sidebar-social">
+					<?php ultra_fast_render_social_menu(); ?>
+				</div>
+			<?php endif; ?>
+		</section>
+	<?php endif; ?>
 </aside>

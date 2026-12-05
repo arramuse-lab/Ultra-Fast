@@ -310,6 +310,14 @@ function ultra_fast_icon_svg( $name ) {
 		'instagram'     => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>',
 		'facebook'      => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>',
 		'pinterest'     => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 19l2-7m-1.5 1.5a3.5 3.5 0 1 1 4.2-5.4c1.2 1.1 1 3.3-.2 4.6a2.5 2.5 0 0 1-3.3.5"/></svg>',
+		'tiktok'        => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>',
+		'telegram'      => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 5L2 12.5l7 1.8M21 5l-3.2 14.5-6.3-4.6M21 5L9 14.3v5.2l3.4-3.3"/></svg>',
+		'whatsapp'      => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M9.5 9.2c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.5.9 1.2 1.6 2.1 2.1l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.7.5-3.4-.3-1.7-.8-3.1-2.2-3.9-3.9-.8-1.7-.7-2.8-.3-3.4z"/></svg>',
+		'threads'       => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
+		'mail'          => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>',
+		'phone'         => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+		'map-pin'       => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+		'rss'           => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>',
 		'link'          => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>',
 	);
 
@@ -317,12 +325,19 @@ function ultra_fast_icon_svg( $name ) {
 }
 
 /**
- * Infer a social icon slug from a menu item URL host.
+ * Infer a social icon slug from a menu item URL host or scheme.
  *
  * @param string $url Destination URL.
  * @return string
  */
 function ultra_fast_detect_social_icon( $url ) {
+	if ( 0 === stripos( (string) $url, 'mailto:' ) ) {
+		return 'mail';
+	}
+	if ( 0 === stripos( (string) $url, 'tel:' ) ) {
+		return 'phone';
+	}
+
 	$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 	$host = preg_replace( '/^www\./', '', $host );
 
@@ -337,6 +352,12 @@ function ultra_fast_detect_social_icon( $url ) {
 		'facebook.com'  => 'facebook',
 		'fb.com'        => 'facebook',
 		'pinterest.com' => 'pinterest',
+		'tiktok.com'    => 'tiktok',
+		't.me'          => 'telegram',
+		'telegram.me'   => 'telegram',
+		'wa.me'         => 'whatsapp',
+		'whatsapp.com'  => 'whatsapp',
+		'threads.net'   => 'threads',
 	);
 
 	foreach ( $map as $domain => $icon ) {
@@ -349,41 +370,178 @@ function ultra_fast_detect_social_icon( $url ) {
 }
 
 /**
- * Render the native WordPress Social Links Menu with auto-detected SVG icons.
+ * Collect social links from native Social Links Menu or Appearance -> Ultra Fast Settings.
  *
- * @param string $variant Visual style variant: 'orb', 'outline', or 'pill'.
+ * @return array<int, array<string, string>>
  */
-function ultra_fast_render_social_menu( $variant = 'orb' ) {
+function ultra_fast_get_social_links() {
+	$links     = array();
 	$locations = get_nav_menu_locations();
-	if ( empty( $locations['social'] ) ) {
+
+	if ( ! empty( $locations['social'] ) ) {
+		$items = wp_get_nav_menu_items( $locations['social'] );
+		if ( ! empty( $items ) && ! is_wp_error( $items ) ) {
+			foreach ( $items as $item ) {
+				$url = isset( $item->url ) ? (string) $item->url : '';
+				if ( '' === $url ) {
+					continue;
+				}
+				$icon    = ultra_fast_detect_social_icon( $url );
+				$label   = ! empty( $item->title ) ? (string) $item->title : ucfirst( $icon );
+				$links[] = array(
+					'url'   => $url,
+					'label' => $label,
+					'icon'  => $icon,
+				);
+			}
+		}
+	}
+
+	if ( ! empty( $links ) ) {
+		return $links;
+	}
+
+	$opts = ultra_fast_get_options();
+	$map  = array(
+		'social_instagram' => array( 'instagram', 'Instagram' ),
+		'social_x'         => array( 'x', 'X' ),
+		'social_youtube'   => array( 'youtube', 'YouTube' ),
+		'social_tiktok'    => array( 'tiktok', 'TikTok' ),
+		'social_facebook'  => array( 'facebook', 'Facebook' ),
+		'social_linkedin'  => array( 'linkedin', 'LinkedIn' ),
+		'social_telegram'  => array( 'telegram', 'Telegram' ),
+		'social_github'    => array( 'github', 'GitHub' ),
+	);
+
+	foreach ( $map as $key => $meta ) {
+		if ( ! empty( $opts[ $key ] ) ) {
+			$links[] = array(
+				'url'   => (string) $opts[ $key ],
+				'label' => $meta[1],
+				'icon'  => $meta[0],
+			);
+		}
+	}
+
+	return $links;
+}
+
+/**
+ * Render social media icons from native Social Links Menu or Settings URLs.
+ *
+ * @param string $variant Optional visual style variant: 'orb', 'outline', or 'pill'.
+ */
+function ultra_fast_render_social_menu( $variant = '' ) {
+	$links = ultra_fast_get_social_links();
+	if ( empty( $links ) ) {
 		return;
 	}
 
-	$items = wp_get_nav_menu_items( $locations['social'] );
-	if ( empty( $items ) || is_wp_error( $items ) ) {
-		return;
-	}
-
+	$opts             = ultra_fast_get_options();
+	$raw_variant      = '' !== $variant ? $variant : ( isset( $opts['social_style'] ) ? (string) $opts['social_style'] : 'orb' );
 	$allowed_variants = array( 'orb', 'outline', 'pill' );
-	$clean_variant    = in_array( $variant, $allowed_variants, true ) ? $variant : 'orb';
+	$clean_variant    = in_array( $raw_variant, $allowed_variants, true ) ? $raw_variant : 'orb';
 	$svg_allowed      = ultra_fast_allowed_svg_tags();
 
 	echo '<nav class="uf-social-nav uf-social-' . esc_attr( $clean_variant ) . '" aria-label="' . esc_attr__( 'Social Links', 'ultra-fast' ) . '"><ul class="uf-social-list">';
-	foreach ( $items as $item ) {
-		$url   = isset( $item->url ) ? (string) $item->url : '';
-		$label = isset( $item->title ) ? (string) $item->title : '';
-		if ( '' === $url ) {
-			continue;
-		}
-		$icon = ultra_fast_detect_social_icon( $url );
-		echo '<li><a class="uf-social-link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $label ? $label : ucfirst( $icon ) ) . '">';
-		echo wp_kses( ultra_fast_icon_svg( $icon ), $svg_allowed );
-		if ( 'pill' === $clean_variant && '' !== $label ) {
-			echo '<span class="uf-social-label">' . esc_html( $label ) . '</span>';
+	foreach ( $links as $link ) {
+		echo '<li><a class="uf-social-link" href="' . esc_url( $link['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $link['label'] ) . '">';
+		echo wp_kses( ultra_fast_icon_svg( $link['icon'] ), $svg_allowed );
+		if ( 'pill' === $clean_variant && '' !== $link['label'] ) {
+			echo '<span class="uf-social-label">' . esc_html( $link['label'] ) . '</span>';
 		}
 		echo '</a></li>';
 	}
 	echo '</ul></nav>';
+}
+
+/**
+ * Check whether any Contact option is configured in Appearance -> Ultra Fast Settings.
+ *
+ * @return bool
+ */
+function ultra_fast_has_contact_info() {
+	$opts = ultra_fast_get_options();
+	return (
+		! empty( $opts['contact_email'] ) ||
+		! empty( $opts['contact_phone'] ) ||
+		! empty( $opts['contact_whatsapp'] ) ||
+		! empty( $opts['contact_address'] ) ||
+		! empty( $opts['contact_page_url'] )
+	);
+}
+
+/**
+ * Format a WhatsApp number or URL cleanly into an https://wa.me/ URL.
+ *
+ * @param string $raw Raw phone number or URL.
+ * @return string
+ */
+function ultra_fast_format_whatsapp_url( $raw ) {
+	$raw = trim( (string) $raw );
+	if ( '' === $raw ) {
+		return '';
+	}
+	if ( 0 === stripos( $raw, 'http://' ) || 0 === stripos( $raw, 'https://' ) ) {
+		return $raw;
+	}
+	$digits = preg_replace( '/[^0-9]/', '', $raw );
+	return $digits ? 'https://wa.me/' . $digits : '';
+}
+
+/**
+ * Render structured editorial Contact details (Email, Phone, WhatsApp, Address, Contact button).
+ *
+ * @param bool $show_button Whether to render the Contact Page CTA button if configured.
+ */
+function ultra_fast_render_contact_details( $show_button = true ) {
+	if ( ! ultra_fast_has_contact_info() ) {
+		return;
+	}
+
+	$opts        = ultra_fast_get_options();
+	$svg_allowed = ultra_fast_allowed_svg_tags();
+
+	echo '<ul class="uf-contact-list">';
+
+	if ( ! empty( $opts['contact_email'] ) ) {
+		echo '<li class="uf-contact-item"><a class="uf-contact-link" href="mailto:' . esc_attr( antispambot( $opts['contact_email'] ) ) . '">';
+		echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'mail' ), $svg_allowed ) . '</span>';
+		echo '<span>' . esc_html( antispambot( $opts['contact_email'] ) ) . '</span>';
+		echo '</a></li>';
+	}
+
+	if ( ! empty( $opts['contact_phone'] ) ) {
+		$tel_href = preg_replace( '/[^0-9+]/', '', (string) $opts['contact_phone'] );
+		echo '<li class="uf-contact-item"><a class="uf-contact-link" href="tel:' . esc_attr( $tel_href ) . '">';
+		echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'phone' ), $svg_allowed ) . '</span>';
+		echo '<span>' . esc_html( $opts['contact_phone'] ) . '</span>';
+		echo '</a></li>';
+	}
+
+	if ( ! empty( $opts['contact_whatsapp'] ) ) {
+		$wa_url = ultra_fast_format_whatsapp_url( $opts['contact_whatsapp'] );
+		if ( '' !== $wa_url ) {
+			echo '<li class="uf-contact-item"><a class="uf-contact-link" href="' . esc_url( $wa_url ) . '" target="_blank" rel="noopener noreferrer">';
+			echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'whatsapp' ), $svg_allowed ) . '</span>';
+			echo '<span>' . esc_html__( 'WhatsApp', 'ultra-fast' ) . '</span>';
+			echo '</a></li>';
+		}
+	}
+
+	if ( ! empty( $opts['contact_address'] ) ) {
+		echo '<li class="uf-contact-item uf-contact-text">';
+		echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'map-pin' ), $svg_allowed ) . '</span>';
+		echo '<span>' . esc_html( $opts['contact_address'] ) . '</span>';
+		echo '</li>';
+	}
+
+	echo '</ul>';
+
+	if ( $show_button && ! empty( $opts['contact_page_url'] ) ) {
+		$btn_label = ! empty( $opts['contact_btn_label'] ) ? $opts['contact_btn_label'] : __( 'Contact Us', 'ultra-fast' );
+		echo '<p class="uf-contact-cta"><a class="uf-btn uf-btn-primary uf-contact-btn" href="' . esc_url( $opts['contact_page_url'] ) . '">' . esc_html( $btn_label ) . '</a></p>';
+	}
 }
 
 /**
