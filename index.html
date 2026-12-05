@@ -3,8 +3,8 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Ultra Fast — Interactive WordPress Theme Preview</title>
-	<meta name="description" content="Interactive live preview of Ultra Fast, an ultra-fast WordPress.org-compliant editorial theme with 4 built-in presets and zero-CLS architecture.">
+	<title>Flash News — New York City News | Ultra Fast WordPress Theme Preview</title>
+	<meta name="description" content="Interactive live preview of Ultra Fast, an ultra-fast WordPress.org-compliant editorial theme, shown with sample New York City local news coverage.">
 	<link rel="preload" href="assets/fonts/inter-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/fonts/manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="assets/css/theme.css">
@@ -60,30 +60,12 @@
 			</a>
 			<div class="uf-brand-text">
 				<h1 class="uf-site-title"><a href="#top" data-view-btn="home">Flash News</a></h1>
-				<p class="uf-site-tagline">Ultra Fast White Liquid Glass Edition</p>
+				<p class="uf-site-tagline">New York City News</p>
 			</div>
 		</div>
 
 		<nav id="uf-primary-nav" class="uf-primary-nav" aria-label="Primary Navigation">
-			<ul class="uf-nav-list">
-				<li class="menu-item current-menu-item"><a href="#home" data-view-btn="home">Journal</a></li>
-				<li class="menu-item">
-					<a href="#systems" data-open-single>Systems</a>
-					<ul class="sub-menu">
-						<li><a href="#cwv" data-open-single>Core Web Vitals</a></li>
-						<li><a href="#a11y" data-open-single>WCAG Accessibility</a></li>
-						<li>
-							<a href="#wp" data-open-single>WordPress Standards</a>
-							<ul class="sub-menu">
-								<li><a href="#theme-check" data-open-single>Theme Check Parity</a></li>
-								<li><a href="#companion" data-open-single>Companion Separation</a></li>
-							</ul>
-						</li>
-					</ul>
-				</li>
-				<li class="menu-item"><a href="#article" data-open-single>Essays</a></li>
-				<li class="menu-item"><a href="llms.txt">llms.txt</a></li>
-			</ul>
+			<ul class="uf-nav-list" data-news-nav></ul>
 		</nav>
 
 		<div class="uf-header-actions">
@@ -116,96 +98,14 @@
 <div class="uf-site-shell">
 	<div id="uf-preview-layout" class="uf-container uf-layout">
 		<main id="uf-main" class="uf-main" role="main" tabindex="-1">
-			<!-- HOME VIEW -->
+			<!-- HOME VIEW (rendered by assets/js/news.js) -->
 			<div class="uf-view-panel" data-view-panel="home">
-				<section class="uf-featured-slider uf-surface" aria-roledescription="carousel" aria-label="Featured Articles" data-uf-slider data-autoplay="5500">
+				<section class="uf-featured-slider uf-surface" aria-roledescription="carousel" aria-label="Featured Articles" data-uf-slider data-news-slider data-autoplay="5500">
 					<div class="uf-slider-viewport">
-						<div class="uf-slider-track" data-uf-track>
-							<article class="uf-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-uf-slide>
-								<a class="uf-slide-media" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-									<img class="uf-slide-img" src="assets/images/editorial-1.svg" alt="Luminous White Liquid Glass architectural composition" width="800" height="600" loading="eager" decoding="sync" fetchpriority="high">
-								</a>
-								<div class="uf-slide-body">
-									<div class="uf-card-meta-top">
-										<span class="uf-badge uf-badge-sticky">Featured</span>
-										<a class="uf-cat-link" href="#news" data-open-single>News</a>
-									</div>
-									<h2 class="uf-slide-title">
-										<a href="#article" data-open-single>Ultra Fast Introduces White Liquid Glass with Zero Layout Shift</a>
-									</h2>
-									<div class="uf-card-excerpt">
-										<p>Pure luminous white canvas, frosted 20px crystal glass cards, preloaded Manrope &amp; Inter WOFF2 typography, and a zero-jQuery featured slideshow built for instant news publishing.</p>
-									</div>
-									<footer class="uf-card-footer">
-										<div class="uf-card-meta">
-											<a class="uf-card-date-link" href="#article" data-open-single><time datetime="2026-12-04">December 4, 2026</time></a>
-											<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-											<span class="uf-reading-time">4 minutes read</span>
-										</div>
-										<a class="uf-read-more" href="#article" data-open-single>Read story</a>
-									</footer>
-								</div>
-							</article>
-
-							<article class="uf-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-uf-slide>
-								<a class="uf-slide-media" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-									<img class="uf-slide-img" src="assets/images/editorial-2.svg" alt="Warm architectural light study" width="800" height="600" loading="lazy" decoding="async">
-								</a>
-								<div class="uf-slide-body">
-									<div class="uf-card-meta-top">
-										<span class="uf-badge uf-badge-sticky">Featured</span>
-										<a class="uf-cat-link" href="#design" data-open-single>Design Systems</a>
-									</div>
-									<h2 class="uf-slide-title">
-										<a href="#article" data-open-single>Translucent White Surfaces That Keep WCAG AA Contrast Above 4.5:1</a>
-									</h2>
-									<div class="uf-card-excerpt">
-										<p>How specular glass shadows and ocean-blue ink tokens preserve crystal legibility across White Liquid Glass, Default White, Flat Box, and Midnight Glass.</p>
-									</div>
-									<footer class="uf-card-footer">
-										<div class="uf-card-meta">
-											<a class="uf-card-date-link" href="#article" data-open-single><time datetime="2026-12-02">December 2, 2026</time></a>
-											<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-											<span class="uf-reading-time">5 minutes read</span>
-										</div>
-										<a class="uf-read-more" href="#article" data-open-single>Read story</a>
-									</footer>
-								</div>
-							</article>
-
-							<article class="uf-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-uf-slide>
-								<a class="uf-slide-media" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-									<img class="uf-slide-img" src="assets/images/editorial-3.svg" alt="Minimal typography study in marine blue" width="800" height="600" loading="lazy" decoding="async">
-								</a>
-								<div class="uf-slide-body">
-									<div class="uf-card-meta-top">
-										<span class="uf-badge uf-badge-sticky">Featured</span>
-										<a class="uf-cat-link" href="#news" data-open-single>News &amp; Architecture</a>
-									</div>
-									<h2 class="uf-slide-title">
-										<a href="#article" data-open-single>Theme-Check 0/0/0 Compliance with Portable SEO Companion Separation</a>
-									</h2>
-									<div class="uf-card-excerpt">
-										<p>Keep WordPress templates 100% presentational while offloading Schema.org @graph JSON-LD, dynamic /llms.txt, and 5-plugin Auto-Yield cleanly.</p>
-									</div>
-									<footer class="uf-card-footer">
-										<div class="uf-card-meta">
-											<a class="uf-card-date-link" href="#article" data-open-single><time datetime="2026-11-28">November 28, 2026</time></a>
-											<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-											<span class="uf-reading-time">6 minutes read</span>
-										</div>
-										<a class="uf-read-more" href="#article" data-open-single>Read story</a>
-									</footer>
-								</div>
-							</article>
-						</div>
+						<div class="uf-slider-track" data-uf-track data-news-slides></div>
 					</div>
 					<div class="uf-slider-controls">
-						<div class="uf-slider-dots" role="tablist" aria-label="Choose a featured slide">
-							<button type="button" class="uf-slider-dot is-active" data-uf-dot="0" aria-label="Show slide 1" aria-current="true"></button>
-							<button type="button" class="uf-slider-dot" data-uf-dot="1" aria-label="Show slide 2" aria-current="false"></button>
-							<button type="button" class="uf-slider-dot" data-uf-dot="2" aria-label="Show slide 3" aria-current="false"></button>
-						</div>
+						<div class="uf-slider-dots" role="tablist" aria-label="Choose a featured slide" data-news-dots></div>
 						<div class="uf-slider-buttons">
 							<button type="button" class="uf-slider-btn" data-uf-prev aria-label="Previous featured article">
 								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -218,128 +118,13 @@
 					<div class="uf-slider-progress" aria-hidden="true"><span class="uf-slider-progress-bar" data-uf-progress></span></div>
 				</section>
 
-				<div class="uf-post-stream">
-					<article class="uf-card uf-surface">
-						<a class="uf-card-media" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-							<img class="uf-card-img" src="assets/images/editorial-2.svg" alt="Warm architectural study in limestone and terracotta" width="800" height="600" loading="lazy" decoding="async">
-						</a>
-						<div class="uf-card-body">
-							<div class="uf-card-meta-top">
-								<a class="uf-cat-link" href="#news" data-open-single>News</a>
-							</div>
-							<h2 class="uf-card-title">
-								<a href="#article" data-open-single>Translucent Surfaces That Preserve WCAG AA Readability in Every Preset</a>
-							</h2>
-							<div class="uf-card-excerpt">
-								<p>From frosted White Liquid Glass to sharp 0px archival Flat Box, a single CSS custom property sheet keeps ink contrast above 4.5:1 without sacrificing tactile depth.</p>
-							</div>
-							<footer class="uf-card-footer">
-								<div class="uf-card-meta">
-									<a class="uf-card-date-link" href="#article" data-open-single><time datetime="2026-12-02">December 2, 2026</time></a>
-									<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-									<span class="uf-reading-time">5 minutes read</span>
-								</div>
-								<a class="uf-read-more" href="#article" data-open-single>Read article</a>
-							</footer>
-						</div>
-					</article>
+				<header class="uf-archive-header uf-surface" data-news-archive hidden></header>
 
-					<article class="uf-card uf-surface">
-						<a class="uf-card-media" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-							<img class="uf-card-img" src="assets/images/editorial-3.svg" alt="Minimal typography study in marine blue" width="800" height="600" loading="lazy" decoding="async">
-						</a>
-						<div class="uf-card-body">
-							<div class="uf-card-meta-top">
-								<a class="uf-cat-link" href="#architecture" data-open-single>Architecture</a>
-							</div>
-							<h2 class="uf-card-title">
-								<a href="#article" data-open-single>Separating Presentational Themes from Portable SEO Companion Plugins</a>
-							</h2>
-							<div class="uf-card-excerpt">
-								<p>Why isolating Schema.org @graph JSON-LD, dynamic /llms.txt, and opt-in head trimming into a theme-agnostic companion plugin protects site portability.</p>
-							</div>
-							<footer class="uf-card-footer">
-								<div class="uf-card-meta">
-									<a class="uf-card-date-link" href="#article" data-open-single><time datetime="2026-11-28">November 28, 2026</time></a>
-									<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-									<span class="uf-reading-time">6 minutes read</span>
-								</div>
-								<a class="uf-read-more" href="#article" data-open-single>Read article</a>
-							</footer>
-						</div>
-					</article>
-				</div>
+				<div class="uf-post-stream" data-news-stream></div>
 			</div>
 
-			<!-- SINGLE ARTICLE VIEW -->
-			<div class="uf-view-panel" data-view-panel="single" hidden>
-				<nav class="uf-breadcrumbs" aria-label="Breadcrumb">
-					<ol class="uf-breadcrumb-list">
-						<li class="uf-breadcrumb-item"><a href="#home" data-view-btn="home">Home</a></li>
-						<li class="uf-breadcrumb-item"><span class="uf-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><a href="#cwv" data-view-btn="home">Core Web Vitals</a></li>
-						<li class="uf-breadcrumb-item"><span class="uf-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><span class="uf-breadcrumb-current" aria-current="page">Engineering 0.000 CLS with Local Variable Fonts</span></li>
-					</ol>
-				</nav>
-
-				<article class="uf-single-article uf-surface">
-					<header class="uf-entry-header">
-						<div class="uf-entry-cats"><a class="uf-cat-link" href="#cwv" data-view-btn="home">Core Web Vitals</a></div>
-						<h2 class="uf-entry-title">Engineering 0.000 CLS with Local Variable Fonts and Aspect-Ratio Geometry</h2>
-						<div class="uf-entry-meta">
-							<span>By <a href="#author">Arramuse Editorial</a></span>
-							<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-							<time datetime="2026-12-04">December 4, 2026</time>
-							<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-							<span>4 minutes read</span>
-						</div>
-					</header>
-
-					<figure class="uf-entry-hero">
-						<img class="uf-hero-img" src="assets/images/editorial-1.svg" alt="Architectural translucent surface composition" width="800" height="600">
-						<figcaption class="uf-hero-caption">Figure 1 — Layered glass tokens maintain consistent aspect ratios and contrast across every preset.</figcaption>
-					</figure>
-
-					<div class="entry-content uf-entry-content">
-						<p>Fast editorial sites begin with deterministic geometry. Before a single stylesheet finishes painting, the browser should already know the exact width, height, and typographic metrics of above-the-fold media.</p>
-						<blockquote>
-							<p>Good editorial systems step aside so the writing and structure carry the page without layout jitter or third-party font stalls.</p>
-							<cite>Ultra Fast Engineering Notes</cite>
-						</blockquote>
-						<h3>Tokenized Surface Architecture</h3>
-						<p>Every preset in <code>inc/settings.php</code> compiles into one compact inline <code>:root</code> sheet. Press <kbd>Tab</kbd> through navigation menus or <kbd>Esc</kbd> to dismiss the search popover cleanly.</p>
-						<table>
-							<thead>
-								<tr><th>Preset</th><th>Radius</th><th>Surface Alpha</th><th>Backdrop Blur</th></tr>
-							</thead>
-							<tbody>
-								<tr><td>Liquid Glass</td><td>6px</td><td>18%</td><td>18px</td></tr>
-								<tr><td>Default White</td><td>10px</td><td>100%</td><td>0px</td></tr>
-								<tr><td>Flat Box</td><td>0px</td><td>100%</td><td>0px</td></tr>
-								<tr><td>Midnight Glass</td><td>12px</td><td>24%</td><td>20px</td></tr>
-							</tbody>
-						</table>
-					</div>
-
-					<footer class="uf-entry-footer">
-						<span class="uf-tags-label">Tagged:</span>
-						<ul class="uf-tag-list">
-							<li><a class="uf-tag-chip" href="#cwv">Performance</a></li>
-							<li><a class="uf-tag-chip" href="#fonts">WOFF2</a></li>
-							<li><a class="uf-tag-chip" href="#a11y">WCAG AA</a></li>
-						</ul>
-					</footer>
-				</article>
-
-				<section class="uf-author-box uf-surface" aria-label="About the Author">
-					<div class="uf-author-avatar-wrap">
-						<img class="uf-author-avatar" src="assets/images/default-avatar.svg" alt="Arramuse Editorial" width="64" height="64">
-					</div>
-					<div class="uf-author-info">
-						<h3 class="uf-author-name"><a href="#author">Arramuse Editorial</a></h3>
-						<p class="uf-author-bio">Researching ultra-fast WordPress architecture, accessible interface craft, and portable structured metadata.</p>
-					</div>
-				</section>
-			</div>
+			<!-- SINGLE ARTICLE VIEW (rendered by assets/js/news.js) -->
+			<div class="uf-view-panel" data-view-panel="single" data-news-single hidden></div>
 
 			<!-- 404 VIEW -->
 			<div class="uf-view-panel" data-view-panel="404" hidden>
@@ -372,53 +157,19 @@
 			</section>
 
 			<section class="uf-widget uf-surface">
-				<h2 class="uf-widget-title">Recent Dispatches</h2>
-				<ul class="uf-mini-list">
-					<li class="uf-mini-item">
-						<a class="uf-mini-thumb" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-							<img src="assets/images/editorial-1.svg" alt="" width="56" height="56" loading="lazy">
-						</a>
-						<div class="uf-mini-body">
-							<a class="uf-mini-title" href="#article" data-open-single>Engineering 0.000 CLS with Local Variable Fonts</a>
-							<time class="uf-mini-date" datetime="2026-12-04">Dec 4, 2026</time>
-						</div>
-					</li>
-					<li class="uf-mini-item">
-						<a class="uf-mini-thumb" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-							<img src="assets/images/editorial-2.svg" alt="" width="56" height="56" loading="lazy">
-						</a>
-						<div class="uf-mini-body">
-							<a class="uf-mini-title" href="#article" data-open-single>Translucent Surfaces &amp; WCAG AA Contrast</a>
-							<time class="uf-mini-date" datetime="2026-12-02">Dec 2, 2026</time>
-						</div>
-					</li>
-					<li class="uf-mini-item">
-						<a class="uf-mini-thumb" href="#article" data-open-single tabindex="-1" aria-hidden="true">
-							<img src="assets/images/editorial-3.svg" alt="" width="56" height="56" loading="lazy">
-						</a>
-						<div class="uf-mini-body">
-							<a class="uf-mini-title" href="#article" data-open-single>Theme vs. Companion Plugin Separation</a>
-							<time class="uf-mini-date" datetime="2026-11-28">Nov 28, 2026</time>
-						</div>
-					</li>
-				</ul>
+				<h2 class="uf-widget-title">Latest News</h2>
+				<ul class="uf-mini-list" data-news-recent></ul>
 			</section>
 
 			<section class="uf-widget uf-surface">
-				<h2 class="uf-widget-title">Topics</h2>
-				<ul class="uf-topic-list">
-					<li><a class="uf-topic-chip" href="#news" data-open-single><span>News</span><span class="uf-topic-count">18</span></a></li>
-					<li><a class="uf-topic-chip" href="#cwv" data-open-single><span>Core Web Vitals</span><span class="uf-topic-count">12</span></a></li>
-					<li><a class="uf-topic-chip" href="#design" data-open-single><span>Design Systems</span><span class="uf-topic-count">9</span></a></li>
-					<li><a class="uf-topic-chip" href="#a11y" data-open-single><span>Accessibility</span><span class="uf-topic-count">7</span></a></li>
-					<li><a class="uf-topic-chip" href="#wp" data-open-single><span>WordPress</span><span class="uf-topic-count">14</span></a></li>
-				</ul>
+				<h2 class="uf-widget-title">Sections</h2>
+				<ul class="uf-topic-list" data-news-topics></ul>
 			</section>
 
 			<section class="uf-widget uf-surface uf-sidebar-contact">
 				<h2 class="uf-widget-title">Contact &amp; Follow</h2>
 				<ul class="uf-contact-list">
-					<li class="uf-contact-item"><a class="uf-contact-link" href="mailto:editorial@flashnews.example"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span><span>editorial@flashnews.example</span></a></li>
+					<li class="uf-contact-item"><a class="uf-contact-link" href="mailto:newsroom@flashnews.example"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span><span>newsroom@flashnews.example</span></a></li>
 					<li class="uf-contact-item"><a class="uf-contact-link" href="#contact"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>WhatsApp Newsroom</span></a></li>
 				</ul>
 				<div class="uf-sidebar-social">
@@ -443,29 +194,7 @@
 			<h2 id="uf-more-heading" class="uf-section-title">More Stories</h2>
 			<a class="uf-section-link" href="#home" data-view-btn="home">View all articles</a>
 		</div>
-		<div class="uf-stories-grid">
-			<article class="uf-story-card uf-surface">
-				<a class="uf-story-media" href="#article" data-open-single><img class="uf-story-img" src="assets/images/editorial-2.svg" alt="" width="800" height="600"></a>
-				<div class="uf-story-body">
-					<span class="uf-cat-label">Design Systems</span>
-					<h3 class="uf-story-title"><a href="#article" data-open-single>Translucent Surfaces &amp; WCAG AA Contrast</a></h3>
-				</div>
-			</article>
-			<article class="uf-story-card uf-surface">
-				<a class="uf-story-media" href="#article" data-open-single><img class="uf-story-img" src="assets/images/editorial-3.svg" alt="" width="800" height="600"></a>
-				<div class="uf-story-body">
-					<span class="uf-cat-label">Architecture</span>
-					<h3 class="uf-story-title"><a href="#article" data-open-single>Theme vs. Companion Plugin Separation</a></h3>
-				</div>
-			</article>
-			<article class="uf-story-card uf-surface">
-				<a class="uf-story-media" href="#article" data-open-single><img class="uf-story-img" src="assets/images/editorial-1.svg" alt="" width="800" height="600"></a>
-				<div class="uf-story-body">
-					<span class="uf-cat-label">Core Web Vitals</span>
-					<h3 class="uf-story-title"><a href="#article" data-open-single>Zero Layout Shift with Variable WOFF2</a></h3>
-				</div>
-			</article>
-		</div>
+		<div class="uf-stories-grid" data-news-more></div>
 	</div>
 </section>
 
@@ -479,15 +208,15 @@
 					</a>
 					<p class="uf-footer-title"><a href="#home" data-view-btn="home">Flash News</a></p>
 				</div>
-				<p class="uf-footer-tagline">100% WordPress.org-compliant classic news theme. Crystal White Liquid Glass, 4 presets, 0.000 CLS.</p>
+				<p class="uf-footer-tagline">Local news, politics, business and culture from the five boroughs. Built with the Ultra Fast WordPress theme.</p>
 			</div>
 
 			<div class="uf-footer-contact">
 				<h2 class="uf-footer-heading">Contact</h2>
 				<ul class="uf-contact-list">
-					<li class="uf-contact-item"><a class="uf-contact-link" href="mailto:editorial@flashnews.example"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span><span>editorial@flashnews.example</span></a></li>
-					<li class="uf-contact-item"><a class="uf-contact-link" href="tel:+6281234567890"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>+62 812-3456-7890</span></a></li>
-					<li class="uf-contact-item"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Jakarta, Indonesia</span></li>
+					<li class="uf-contact-item"><a class="uf-contact-link" href="mailto:newsroom@flashnews.example"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span><span>newsroom@flashnews.example</span></a></li>
+					<li class="uf-contact-item"><a class="uf-contact-link" href="tel:+12125550100"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>+1 (212) 555-0100</span></a></li>
+					<li class="uf-contact-item"><span class="uf-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>New York, NY</span></li>
 				</ul>
 			</div>
 
@@ -512,12 +241,14 @@
 			</div>
 		</div>
 		<div class="uf-footer-bottom">
-			<p class="uf-copyright">&copy; 2026 Flash News.</p>
+			<p class="uf-copyright">&copy; 2026 Flash News. Sample articles are fictional and for theme demonstration only.</p>
 			<p class="uf-credit">Powered by <a href="https://github.com/arramuse-lab/Ultra-Fast">Ultra Fast</a>.</p>
 		</div>
 	</div>
 </footer>
 
+<script src="assets/js/news-data.js" defer></script>
+<script src="assets/js/news.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/preview.js" defer></script>
 </body>

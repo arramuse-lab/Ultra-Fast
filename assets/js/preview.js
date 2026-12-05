@@ -275,5 +275,11 @@
 		state.sidebar = params.get('sidebar');
 	}
 
+	// Hook used by news.js hash routing (#story/…, #section/…, #search/…).
+	window.ufPreviewSetView = function (view) {
+		state.view = view;
+		applyTokens();
+	};
+
 	applyTokens();
 })();

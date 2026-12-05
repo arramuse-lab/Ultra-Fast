@@ -150,3 +150,21 @@ body:not(.uf-capture-mode) .uf-header {
 .uf-view-panel[hidden] {
 	display: none;
 }
+
+/* Newsroom sample content (assets/js/news.js) */
+.uf-entry-dek {
+	margin: 0.6rem 0 0.9rem;
+	font-size: 1.125rem;
+	line-height: 1.55;
+	color: var(--uf-muted);
+}
+.uf-demo-note {
+	margin: 1.25rem 0 0;
+	padding-top: 0.9rem;
+	border-top: 1px dashed var(--uf-border-strong);
+	font-size: 0.8125rem;
+	color: var(--uf-muted);
+}
+.uf-view-panel[data-view-panel="home"] .uf-archive-header {
+	margin-bottom: 1.25rem;
+}
