@@ -18,17 +18,17 @@ function ultra_fast_get_presets() {
 	return array(
 		'liquid-glass'   => array(
 			'label'         => __( 'White Liquid Glass', 'ultra-fast' ),
-			'description'   => __( 'Pure luminous white canvas with frosted translucent glass cards, 8px radius, and subtle crystal refraction.', 'ultra-fast' ),
-			'canvas_bg'     => '#ffffff',
+			'description'   => __( 'Crystal-clear translucent white liquid glass with 24px frosted refraction, glossy specular highlights, and airy light depth.', 'ultra-fast' ),
+			'canvas_bg'     => '#f5f8fc',
 			'surface_bg'    => '#ffffff',
 			'accent'        => '#0369a1',
 			'accent_hover'  => '#075985',
 			'heading'       => '#0f172a',
-			'body'          => '#334155',
+			'body'          => '#1e293b',
 			'muted'         => '#475569',
-			'glass_opacity' => 62,
-			'glass_blur'    => 20,
-			'box_radius'    => 8,
+			'glass_opacity' => 22,
+			'glass_blur'    => 24,
+			'box_radius'    => 12,
 			'borderless'    => 1,
 			'ambient_glow'  => 1,
 			'is_dark'       => 0,
@@ -612,16 +612,16 @@ function ultra_fast_build_dynamic_css() {
 	$accent_rgb    = ultra_fast_hex_to_rgb_triplet( $opts['accent'] );
 	$is_dark       = ultra_fast_is_dark_canvas( $opts );
 	$alpha         = max( 0.05, min( 1.0, ( (int) $opts['glass_opacity'] ) / 100 ) );
-	$alpha_strong  = min( 1.0, $alpha + ( $is_dark ? 0.34 : 0.24 ) );
-	$alpha_subtle  = max( 0.08, $alpha * 0.55 );
+	$alpha_strong  = min( 1.0, $alpha + ( $is_dark ? 0.30 : 0.16 ) );
+	$alpha_subtle  = max( 0.08, $alpha * 0.65 );
 	$accent_ink    = ( ultra_fast_hex_luminance( $opts['accent'] ) > 0.38 ) ? '#0b1117' : '#ffffff';
-	$border_color  = $is_dark ? 'rgba(226, 232, 240, 0.14)' : 'rgba(15, 23, 42, 0.09)';
-	$border_strong = $is_dark ? 'rgba(226, 232, 240, 0.24)' : 'rgba(15, 23, 42, 0.18)';
-	$input_bg      = $is_dark ? 'rgba(15, 23, 42, 0.65)' : 'rgba(15, 23, 42, 0.04)';
+	$border_color  = $is_dark ? 'rgba(226, 232, 240, 0.15)' : 'rgba(255, 255, 255, 0.72)';
+	$border_strong = $is_dark ? 'rgba(226, 232, 240, 0.25)' : 'rgba(15, 23, 42, 0.15)';
+	$input_bg      = $is_dark ? 'rgba(15, 23, 42, 0.58)' : 'rgba(255, 255, 255, 0.48)';
 	$code_bg       = $is_dark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(15, 23, 42, 0.055)';
 	$shadow        = $is_dark
-		? '0 14px 34px -14px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.06) inset'
-		: '0 12px 34px -14px rgba(15, 23, 42, 0.11), 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 0 rgba(255, 255, 255, 0.96) inset';
+		? '0 16px 38px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14)'
+		: '0 14px 36px -14px rgba(15, 23, 42, 0.12), 0 2px 8px -2px rgba(15, 23, 42, 0.05), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(148, 163, 184, 0.20)';
 
 	$css  = "@font-face{font-family:'Inter';src:url('" . esc_url_raw( $font_dir_uri . '/inter-variable-latin.woff2' ) . "') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;}";
 	$css .= "@font-face{font-family:'Manrope';src:url('" . esc_url_raw( $font_dir_uri . '/manrope-variable-latin.woff2' ) . "') format('woff2');font-weight:200 800;font-style:normal;font-display:swap;}";

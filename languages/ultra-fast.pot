@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ultra Fast 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/Ultra-Fast/issues\n"
-"POT-Creation-Date: 2026-12-05 06:37+0000\n"
+"POT-Creation-Date: 2026-12-05 06:49+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -289,7 +289,7 @@ msgid "White Liquid Glass"
 msgstr ""
 
 #: inc/settings.php:21
-msgid "Pure luminous white canvas with frosted translucent glass cards, 8px radius, and subtle crystal refraction."
+msgid "Crystal-clear translucent white liquid glass with 24px frosted refraction, glossy specular highlights, and airy light depth."
 msgstr ""
 
 #: inc/settings.php:37

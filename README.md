@@ -26,7 +26,7 @@ Following WordPress.org Theme Directory standards, the theme stays **100% presen
 
 ## Key Features
 
-- **White Liquid Glass Default Aesthetic:** Pure `#ffffff` luminous canvas paired with frosted translucent glass surfaces (`62%` opacity, `20px` backdrop blur, `8px` radius, Non-Border specular glow) and WCAG AA ocean-blue (`#0369a1`) accents.
+- **White Liquid Glass Default Aesthetic:** Crystal-clear translucent white glass (`22%` opacity, `24px` frosted backdrop blur, `12px` radius, glossy specular edge highlights, smooth pearl/sky refraction) paired with WCAG AA ocean-blue (`#0369a1`) accents.
 - **Animated Featured Articles Slideshow:** GPU-accelerated horizontal carousel for sticky & featured news stories with autoplay progress indicator, Pause/Play control, Prev/Next buttons, slide dots, keyboard arrow support, touch swipe gestures, hover/focus pause, and `prefers-reduced-motion` respect.
 - **4 Built-In 1-Click Presets (`Appearance -> Ultra Fast Settings`):** Switch instantaneously between **White Liquid Glass**, **Default White**, **Flat Box**, and **Midnight Glass**, or fine-tune sidebar position (`Right`, `Left`, `No Sidebar`), Non-Border mode, ambient lighting, corner radius (`0–24px`), surface opacity (`5–100%`), backdrop blur (`0–32px`), and 7 color pickers.
 - **Zero External Requests (`0.000 CLS`):** Locally bundled `Manrope` + `Inter` variable `.woff2` fonts (SIL OFL 1.1) preloaded at priority 1, priority LCP image preloading (`fetchpriority="high"`), and explicit media aspect ratios.
@@ -38,7 +38,7 @@ Following WordPress.org Theme Directory standards, the theme stays **100% presen
 
 | Preset | Canvas | Surface Opacity | Backdrop Blur | Radius | Border Mode | Accent (WCAG AA) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **White Liquid Glass** *(Default)* | `#ffffff` | `62%` | `20px` | `8px` | Non-Border | `#0369a1` |
+| **White Liquid Glass** *(Default)* | `#f5f8fc` | `22%` | `24px` | `12px` | Non-Border | `#0369a1` |
 | **Default White** | `#ffffff` | `100%` | `0px` | `10px` | Bordered | `#1d4ed8` |
 | **Flat Box** | `#f4f4f0` | `100%` | `0px` | `0px` | Bordered | `#b93815` |
 | **Midnight Glass** | `#0b1117` | `24%` | `20px` | `12px` | Bordered | `#38bdf8` |
