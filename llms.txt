@@ -1,0 +1,20 @@
+# Ultra Fast Editorial
+
+> Ultra-fast, WordPress.org-compliant classic editorial WordPress theme with four 1-click presets, self-hosted variable fonts, and zero-CLS architecture.
+
+## Core Pages
+
+- [Home](https://arramuse-lab.github.io/Ultra-Fast/): Interactive live preview of the Ultra Fast WordPress theme with real-time preset and layout controls.
+- [Repository](https://github.com/arramuse-lab/Ultra-Fast): Source code, WordPress.org compliance audit, and release artifacts.
+
+## Featured Topics
+
+- [Core Web Vitals](https://arramuse-lab.github.io/Ultra-Fast/#cwv)
+- [Editorial Design Systems](https://arramuse-lab.github.io/Ultra-Fast/#design-systems)
+- [WordPress Accessibility](https://arramuse-lab.github.io/Ultra-Fast/#accessibility)
+
+## Recent Articles
+
+- [Engineering 0.000 CLS with Variable WOFF2 Fonts and Aspect-Ratio Geometry](https://arramuse-lab.github.io/Ultra-Fast/#article-cls): How preloaded local variable typography and explicit media ratios keep layout shifts at zero across viewports.
+- [Designing Translucent Surfaces That Preserve WCAG AA Contrast](https://arramuse-lab.github.io/Ultra-Fast/#article-glass): Balancing backdrop blur, surface tint opacity, and tonal form affordances across light and obsidian themes.
+- [Clean Theme-vs-Plugin Architecture for Portable WordPress Metadata](https://arramuse-lab.github.io/Ultra-Fast/#article-separation): Keeping templates strictly presentational while delegating Schema.org @graph and /llms.txt to a theme-agnostic companion plugin.
