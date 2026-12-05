@@ -369,12 +369,21 @@
 
 	window.addEventListener('hashchange', route);
 
-	/* Re-clicking the link of the story already open should still navigate. */
+	/* Re-clicking the current hash or clicking the preview bar Home button should still navigate cleanly. */
 	document.addEventListener('click', function (event) {
+		var viewBtn = event.target.closest && event.target.closest('[data-view-btn="home"]');
+		if (viewBtn && viewBtn.tagName === 'BUTTON') {
+			if (window.location.hash && !/^#(home|top)$/.test(window.location.hash)) {
+				window.location.hash = '#home';
+			} else {
+				showHome(null);
+			}
+			return;
+		}
 		var link = event.target.closest && event.target.closest('a[href^="#"]');
 		if (!link) return;
 		var href = link.getAttribute('href');
-		if (/^#(story|section|search)\//.test(href) && href === window.location.hash) {
+		if ((/^#(story|section|search)\//.test(href) || href === '#home' || href === '#top') && href === window.location.hash) {
 			event.preventDefault();
 			route();
 		}
