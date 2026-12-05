@@ -172,15 +172,6 @@ $ultra_fast_slide_idx   = 0;
 			<div class="uf-slider-buttons">
 				<button
 					type="button"
-					class="uf-slider-btn uf-slider-pause"
-					data-uf-pause
-					aria-pressed="false"
-					aria-label="<?php esc_attr_e( 'Pause featured slideshow', 'ultra-fast' ); ?>"
-				>
-					<span data-uf-pause-label><?php esc_html_e( 'Pause', 'ultra-fast' ); ?></span>
-				</button>
-				<button
-					type="button"
 					class="uf-slider-btn"
 					data-uf-prev
 					aria-label="<?php esc_attr_e( 'Previous featured article', 'ultra-fast' ); ?>"

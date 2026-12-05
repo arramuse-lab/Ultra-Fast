@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ultra Fast 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/arramuse-lab/Ultra-Fast/issues\n"
-"POT-Creation-Date: 2026-12-05 06:49+0000\n"
+"POT-Creation-Date: 2026-12-05 06:52+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -75,15 +75,15 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:55 inc/setup.php:84
+#: header.php:65 inc/setup.php:84
 msgid "Primary Navigation"
 msgstr ""
 
-#: header.php:80
+#: header.php:90
 msgid "Toggle search"
 msgstr ""
 
-#: header.php:91
+#: header.php:101
 msgid "Toggle navigation menu"
 msgstr ""
 
@@ -599,19 +599,11 @@ msgstr ""
 msgid "Show slide %d"
 msgstr ""
 
-#: template-parts/featured-slideshow.php:178
-msgid "Pause featured slideshow"
-msgstr ""
-
-#: template-parts/featured-slideshow.php:180
-msgid "Pause"
-msgstr ""
-
-#: template-parts/featured-slideshow.php:186
+#: template-parts/featured-slideshow.php:177
 msgid "Previous featured article"
 msgstr ""
 
-#: template-parts/featured-slideshow.php:194
+#: template-parts/featured-slideshow.php:185
 msgid "Next featured article"
 msgstr ""
 

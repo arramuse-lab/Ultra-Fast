@@ -169,8 +169,6 @@
 		var dots = slider.querySelectorAll('[data-uf-dot]');
 		var prevBtn = slider.querySelector('[data-uf-prev]');
 		var nextBtn = slider.querySelector('[data-uf-next]');
-		var pauseBtn = slider.querySelector('[data-uf-pause]');
-		var pauseLabel = slider.querySelector('[data-uf-pause-label]');
 		var progressBar = slider.querySelector('[data-uf-progress]');
 
 		if (!track || slides.length < 2) {
@@ -180,7 +178,6 @@
 		var index = 0;
 		var total = slides.length;
 		var intervalMs = Math.max(2500, parseInt(slider.getAttribute('data-autoplay'), 10) || 5500);
-		var userPaused = prefersReducedMotion;
 		var hoverOrFocus = false;
 		var timerId = null;
 
@@ -190,7 +187,7 @@
 			}
 			progressBar.style.transition = 'none';
 			progressBar.style.width = '0%';
-			if (userPaused || hoverOrFocus) {
+			if (prefersReducedMotion || hoverOrFocus) {
 				return;
 			}
 			void progressBar.offsetWidth;
@@ -228,7 +225,7 @@
 
 		function startAutoplay() {
 			stopAutoplay();
-			if (userPaused || hoverOrFocus || document.hidden) {
+			if (prefersReducedMotion || hoverOrFocus || document.hidden) {
 				return;
 			}
 			restartProgress();
@@ -260,27 +257,6 @@
 				}
 			});
 		});
-
-		if (pauseBtn) {
-			if (userPaused) {
-				pauseBtn.setAttribute('aria-pressed', 'true');
-				if (pauseLabel) {
-					pauseLabel.textContent = 'Play';
-				}
-			}
-			pauseBtn.addEventListener('click', function () {
-				userPaused = !userPaused;
-				pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-				if (pauseLabel) {
-					pauseLabel.textContent = userPaused ? 'Play' : 'Pause';
-				}
-				if (userPaused) {
-					stopAutoplay();
-				} else {
-					startAutoplay();
-				}
-			});
-		}
 
 		slider.addEventListener('mouseenter', function () {
 			hoverOrFocus = true;

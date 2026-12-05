@@ -33,6 +33,16 @@ $ultra_fast_desc       = get_bloginfo( 'description', 'display' );
 		<div class="uf-brand">
 			<?php if ( has_custom_logo() ) : ?>
 				<div class="uf-logo-wrap"><?php the_custom_logo(); ?></div>
+			<?php else : ?>
+				<a class="uf-logo-wrap uf-default-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" tabindex="-1" aria-hidden="true">
+					<img
+						src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/flash-news-logo.svg' ); ?>"
+						alt=""
+						width="38"
+						height="38"
+						decoding="async"
+					/>
+				</a>
 			<?php endif; ?>
 
 			<div class="uf-brand-text">

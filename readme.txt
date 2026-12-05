@@ -20,7 +20,7 @@ Designed around a luminous **White Liquid Glass** foundation (`#ffffff` pure whi
 
 Key Features:
 
-* **White Liquid Glass Default + 4 1-Click Presets:** Choose **White Liquid Glass** *(default frosted pure-white glass, 62% opacity, 20px blur, 8px radius, Non-Border)*, **Default White** *(crisp classic editorial)*, **Flat Box** *(0px sharp archival geometry)*, or **Midnight Glass** *(smoked dark obsidian glass)*.
+* **White Liquid Glass Default + 4 1-Click Presets:** Choose **White Liquid Glass** *(default crystal-clear translucent white glass, 22% opacity, 24px blur, 12px radius, Non-Border)*, **Default White** *(crisp classic editorial)*, **Flat Box** *(0px sharp archival geometry)*, or **Midnight Glass** *(smoked dark obsidian glass)*.
 * **WordPress Dashboard Controls (`Appearance -> Ultra Fast Settings`):** Customize presets, sidebar layout (`Right`, `Left`, or `No Sidebar`), Non-Border card mode, corner radius (`0-24px`), surface opacity (`5-100%`), backdrop blur (`0-32px`), ambient radial lighting, and 7 WCAG AA color tokens.
 * **Core Web Vitals Architecture (`0.000 CLS`):** Explicit image dimensions and aspect ratios, locally bundled `Manrope` and `Inter` variable `.woff2` fonts preloaded at priority 1, above-the-fold LCP featured image preload (`fetchpriority="high"`), and ~2 KB deferred zero-jQuery front-end JavaScript.
 * **WCAG AA Accessibility:** Skip-to-content target, `:focus-within` 3-level desktop dropdown menus, keyboard focus-trapped mobile drawer, `Escape` focus restoration, and verified `>= 4.5:1` contrast across default light and dark themes.
@@ -104,6 +104,11 @@ GNU General Public License for more details.
   Copyright 2026 Arramuse Lab.
   License: GNU General Public License v2 or later (https://www.gnu.org/licenses/gpl-2.0.html)
   Original minimal stroke/path icons created specifically for Ultra Fast.
+
+* **Flash News Sample Logo SVG** (`assets/images/flash-news-logo.svg`)
+  Copyright 2026 Arramuse Lab.
+  License: GNU General Public License v2 or later (https://www.gnu.org/licenses/gpl-2.0.html)
+  Original geometric lightning emblem created specifically for Ultra Fast.
 
 * **Theme Screenshot** (`screenshot.png`)
   Copyright 2026 Arramuse Lab.
